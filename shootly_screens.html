@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shootly — All Screens Review</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --obs:#0C0E13;--obs1:#111318;--obs2:#1A1D24;--obs3:#1E2230;--obs4:#252A38;
+  --v:#7B5CF0;--vL:#9B82F3;--vD:rgba(123,92,240,0.15);
+  --g:#C9A84C;--gL:#E2C46A;
+  --tx:#F0F2F8;--txM:#8891A8;--txD:#555D72;--bd:#252A38;
+  --gr:#22C55E;--rd:#E24B4A;
+}
+html,body{height:100%;background:#080a0f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:20px 16px 40px;min-height:100vh}
+
+/* header */
+.topbar{width:100%;max-width:900px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--obs4)}
+.topbar-logo{font-size:22px;font-weight:800;color:var(--tx)}
+.topbar-logo span{color:var(--v)}
+.topbar-sub{font-size:12px;color:var(--txD)}
+
+/* layout */
+.layout{display:flex;gap:20px;width:100%;max-width:900px;align-items:flex-start}
+
+/* sidebar */
+.sidebar{width:180px;flex-shrink:0;position:sticky;top:20px}
+.sidebar-title{font-size:9px;font-weight:700;color:var(--txD);letter-spacing:1px;margin-bottom:8px}
+.slink{display:block;padding:6px 10px;border-radius:7px;font-size:11px;color:var(--txM);cursor:pointer;margin-bottom:2px;border:1px solid transparent;text-decoration:none}
+.slink:hover{background:var(--obs2);color:var(--tx)}
+.slink.on{background:var(--vD);border-color:rgba(123,92,240,0.3);color:var(--vL);font-weight:600}
+.slink .snum{font-size:9px;color:var(--txD);margin-right:5px}
+
+/* phone shell */
+.phone-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px}
+.scr-meta{text-align:center}
+.scr-meta .sname{font-size:16px;font-weight:700;color:var(--tx);margin-bottom:3px}
+.scr-meta .sdesc{font-size:11px;color:var(--txD)}
+
+.device{width:320px;background:var(--obs);border-radius:40px;border:2.5px solid #2a2d38;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,0.9),0 0 0 1px rgba(255,255,255,0.04);position:relative}
+.notch{height:24px;background:var(--obs1);display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex-shrink:0}
+.ntime{font-size:10px;font-weight:700;color:var(--txM);letter-spacing:0.5px}
+.nicons{font-size:9px;color:var(--txD);display:flex;gap:5px;align-items:center}
+.scr-inner{height:640px;overflow:hidden;position:relative}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;background:var(--obs)}
+.scr.on{display:flex}
+.sc{flex:1;overflow-y:auto;-ms-overflow-style:none;scrollbar-width:none}
+.sc::-webkit-scrollbar{display:none}
+
+/* nav */
+.bnav{height:58px;background:var(--obs1);border-top:1px solid var(--bd);display:flex;flex-shrink:0;padding-bottom:6px}
+.bt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.bt .ic{font-size:18px}
+.bt .lb{font-size:9px;font-weight:600;color:var(--txD)}
+.bt.on .lb{color:var(--v)}
+
+/* elements */
+.btn{background:var(--v);border:none;border-radius:11px;color:#fff;font-size:13px;font-weight:700;padding:12px;width:100%;cursor:pointer;display:block;text-align:center;line-height:1.2}
+.btn-o{background:var(--obs2);border:1px solid var(--bd);border-radius:11px;color:var(--txM);font-size:13px;font-weight:700;padding:12px;width:100%;cursor:pointer;display:block;text-align:center}
+.btn-gr{background:var(--gr);border:none;border-radius:11px;color:#fff;font-size:13px;font-weight:700;padding:12px;width:100%;cursor:pointer;display:block;text-align:center}
+.inp{background:var(--obs1);border:1px solid var(--bd);border-radius:9px;padding:10px 12px;color:var(--tx);font-size:12px;width:100%}
+.card{background:var(--obs1);border:1px solid var(--bd);border-radius:13px;padding:13px}
+.stitle{font-size:11px;font-weight:700;color:var(--tx);margin-bottom:7px;letter-spacing:0.3px}
+.tag{background:var(--obs3);border:1px solid var(--bd);border-radius:20px;padding:3px 10px;font-size:9px;color:var(--txM);font-weight:600;display:inline-block;margin:2px 3px 2px 0}
+.pv{background:var(--vD);border:1px solid rgba(123,92,240,0.4);color:var(--vL);border-radius:20px;padding:2px 9px;font-size:8px;font-weight:700;display:inline-block}
+.pg{background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);color:var(--g);border-radius:20px;padding:2px 9px;font-size:8px;font-weight:700;display:inline-block}
+.pgr{background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.4);color:var(--gr);border-radius:20px;padding:2px 9px;font-size:8px;font-weight:700;display:inline-block}
+.pdot{height:3px;border-radius:2px;flex:1}
+.back{color:var(--vL);font-size:12px;font-weight:600;cursor:pointer;padding:9px 14px 3px;display:block}
+.row{display:flex;gap:8px}
+.divl{height:1px;background:var(--obs3);margin:9px 0}
+.hdr{background:var(--obs1);border-bottom:1px solid var(--bd);padding:9px 14px;display:flex;align-items:center;gap:8px;flex-shrink:0;position:relative}
+.av{border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid var(--bd)}
+
+/* nav controls */
+.nav-controls{display:flex;gap:10px;align-items:center}
+.nc-btn{background:var(--obs2);border:1px solid var(--obs4);color:var(--vL);border-radius:9px;padding:9px 20px;font-size:13px;font-weight:600;cursor:pointer}
+.nc-btn:hover{background:var(--obs3)}
+.nc-count{font-size:12px;color:var(--txD);min-width:80px;text-align:center}
+
+/* feedback box */
+.feedback{width:320px;background:var(--obs1);border:1px solid var(--bd);border-radius:13px;padding:14px}
+.feedback-title{font-size:11px;font-weight:700;color:var(--tx);margin-bottom:8px}
+.fb-textarea{width:100%;background:var(--obs);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;color:var(--tx);font-size:11px;resize:none;height:70px;font-family:inherit}
+.fb-hint{font-size:10px;color:var(--txD);margin-top:6px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="topbar-logo">shoot<span>ly</span> <span style="font-size:13px;color:var(--txD);font-weight:400">— All Screens Review</span></div>
+    <div class="topbar-sub">23 screens · Tap sidebar to jump · Use ← → to step through</div>
+  </div>
+  <div class="nav-controls">
+    <div class="nc-btn" onclick="prev()">← Prev</div>
+    <div class="nc-count" id="nc">1 / 23</div>
+    <div class="nc-btn" onclick="next()">Next →</div>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-title">ONBOARDING</div>
+    <a class="slink on" onclick="go(0)"><span class="snum">01</span>Splash Screen</a>
+    <a class="slink" onclick="go(1)"><span class="snum">02</span>Welcome</a>
+    <a class="slink" onclick="go(2)"><span class="snum">03</span>Client Register</a>
+    <a class="slink" onclick="go(3)"><span class="snum">04</span>OTP Verify</a>
+    <div class="sidebar-title" style="margin-top:14px">CREATIVE REGISTRATION</div>
+    <a class="slink" onclick="go(4)"><span class="snum">05</span>Step 1: Type</a>
+    <a class="slink" onclick="go(5)"><span class="snum">06</span>Step 2: Personal Info</a>
+    <a class="slink" onclick="go(6)"><span class="snum">07</span>Step 3: Specialties</a>
+    <a class="slink" onclick="go(7)"><span class="snum">08</span>Step 4: Portfolio</a>
+    <a class="slink" onclick="go(8)"><span class="snum">09</span>Step 5: KYC / ID</a>
+    <a class="slink" onclick="go(9)"><span class="snum">10</span>Step 6: Packages</a>
+    <a class="slink" onclick="go(10)"><span class="snum">11</span>KYC Pending</a>
+    <div class="sidebar-title" style="margin-top:14px">CLIENT</div>
+    <a class="slink" onclick="go(11)"><span class="snum">12</span>Home — Discover</a>
+    <a class="slink" onclick="go(12)"><span class="snum">13</span>Creative Profile</a>
+    <a class="slink" onclick="go(13)"><span class="snum">14</span>Booking Step 1</a>
+    <a class="slink" onclick="go(14)"><span class="snum">15</span>Booking Step 2</a>
+    <a class="slink" onclick="go(15)"><span class="snum">16</span>Booking Step 3</a>
+    <a class="slink" onclick="go(16)"><span class="snum">17</span>Booking Step 4</a>
+    <a class="slink" onclick="go(17)"><span class="snum">18</span>Booking Step 5</a>
+    <a class="slink" onclick="go(18)"><span class="snum">19</span>Confirmed</a>
+    <a class="slink" onclick="go(19)"><span class="snum">20</span>My Bookings</a>
+    <a class="slink" onclick="go(20)"><span class="snum">21</span>In-App Chat</a>
+    <a class="slink" onclick="go(21)"><span class="snum">22</span>Content Approval</a>
+    <a class="slink" onclick="go(22)"><span class="snum">23</span>My Account</a>
+    <a class="slink" onclick="go(23)"><span class="snum">24</span>Custom Quote Request</a>
+  </div>
+
+  <!-- PHONE + META -->
+  <div class="phone-wrap">
+    <div class="scr-meta">
+      <div class="sname" id="sname">Splash Screen</div>
+      <div class="sdesc" id="sdesc">First thing a user sees when they open the app</div>
+    </div>
+
+    <div class="device">
+      <div class="notch">
+        <span class="ntime">9:41</span>
+        <div class="nicons"><span>●●●</span><span>WiFi</span><span>🔋</span></div>
+      </div>
+      <div class="scr-inner">
+
+        <!-- 0: SPLASH -->
+        <div class="scr on" id="s0">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--obs)">
+            <div style="display:flex;align-items:baseline;margin-bottom:12px">
+              <span id="ls" style="font-size:46px;font-weight:800;color:var(--tx);opacity:0;transform:translateY(16px);transition:all .7s cubic-bezier(.16,1,.3,1)">shoot</span>
+              <span id="ll" style="font-size:46px;font-weight:800;color:var(--v);opacity:0;transform:translateY(16px);transition:all .7s cubic-bezier(.16,1,.3,1) .25s">ly</span>
+            </div>
+            <div id="lt" style="font-size:10px;color:var(--txD);letter-spacing:2.5px;opacity:0;transition:opacity .6s ease .8s">SAUDI CONTENT MARKETPLACE</div>
+            <div id="ld" style="display:flex;gap:6px;margin-top:24px;opacity:0;transition:opacity .5s ease 1.2s">
+              <div style="width:8px;height:8px;border-radius:4px;background:var(--v)"></div>
+              <div style="width:8px;height:8px;border-radius:4px;background:var(--obs4)"></div>
+              <div style="width:8px;height:8px;border-radius:4px;background:var(--obs4)"></div>
+            </div>
+            <div id="lsk" style="position:absolute;bottom:24px;font-size:11px;color:var(--txD);cursor:pointer;opacity:0;transition:opacity .5s ease 1.5s" onclick="go(1)">tap to continue →</div>
+          </div>
+        </div>
+
+        <!-- 1: WELCOME -->
+        <div class="scr" id="s1">
+          <div class="sc" style="padding:20px 16px">
+            <div style="text-align:center;padding:30px 0 22px">
+              <div style="font-size:34px;font-weight:800;color:var(--tx);margin-bottom:6px">shoot<span style="color:var(--v)">ly</span></div>
+              <div style="font-size:12px;color:var(--txM);margin-bottom:3px">Saudi Arabia's Content Creation Marketplace</div>
+              <div style="font-size:11px;color:var(--txD)">Book verified creative. Create remarkable content.</div>
+            </div>
+            <div style="font-size:11px;color:var(--txM);text-align:center;margin-bottom:12px;font-weight:600">Let's get you started</div>
+            <div onclick="go(2)" style="background:rgba(123,92,240,0.1);border:1px solid rgba(123,92,240,0.35);border-radius:14px;padding:18px;margin-bottom:10px;cursor:pointer">
+              <div style="font-size:24px;margin-bottom:7px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span></div>
+              <div style="font-size:14px;font-weight:700;color:var(--vL);margin-bottom:3px">Hire a Creative</div>
+              <div style="font-size:11px;color:var(--txM)">I want to book photographers, videographers, designers and editors for my brand</div>
+            </div>
+            <div onclick="go(4)" style="background:var(--obs2);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:22px;cursor:pointer">
+              <div style="font-size:24px;margin-bottom:7px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="currentColor" stroke="none"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg></span></div>
+              <div style="font-size:14px;font-weight:700;color:var(--tx);margin-bottom:3px">Get Hired</div>
+              <div style="font-size:11px;color:var(--txM);line-height:1.6">Join as a Photographer, Videographer, Graphic Designer or Editor.</div>
+            </div>
+            <div style="text-align:center"><span style="font-size:11px;color:var(--txD)">Already have an account? </span><span onclick="go(11)" style="font-size:11px;color:var(--vL);font-weight:700;cursor:pointer">Sign in →</span></div>
+          </div>
+        </div>
+
+        <!-- 2: CLIENT REGISTER -->
+        <div class="scr" id="s2">
+          <span class="back" onclick="go(1)">← Back</span>
+          <div class="sc" style="padding:0 16px 20px">
+            <div style="font-size:18px;font-weight:800;color:var(--tx);margin-bottom:3px">Create your account</div>
+            <div style="font-size:11px;color:var(--txM);margin-bottom:14px">Client registration · Step 1 of 2</div>
+            <div style="display:flex;gap:5px;margin-bottom:16px"><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--obs4)"></div></div>
+            <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:4px">Full name <span style="color:var(--rd)">*</span></div><div class="inp" style="color:var(--txD)">e.g. Noura Al-Fahad</div></div>
+            <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:4px">Mobile number <span style="color:var(--rd)">*</span></div><div class="row"><div class="inp" style="width:50px;flex-shrink:0;color:var(--txD);text-align:center">+966</div><div class="inp" style="color:var(--txD)">05X XXX XXXX</div></div></div>
+            <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:4px">Business / Brand name <span style="color:var(--txD);font-size:9px">(optional)</span></div><div class="inp" style="color:var(--txD)">Your brand or company name</div></div>
+            <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:4px">City <span style="color:var(--rd)">*</span></div><div class="inp" style="color:var(--txD)">Select city ▾</div></div>
+            <div style="margin-bottom:16px"><div style="font-size:10px;color:var(--txD);margin-bottom:5px">Content you need <span style="color:var(--rd)">*</span></div><div style="display:flex;flex-wrap:wrap;gap:4px"><span class="tag" style="border-color:var(--v);color:var(--vL)">Photography ✓</span><span class="tag">Videography</span><span class="tag">Graphic Design</span><span class="tag">Editing</span></div></div>
+            <div style="font-size:9px;color:var(--txD);margin-bottom:12px"><span style="color:var(--rd)">*</span> Required fields</div>
+            <div onclick="go(3)" class="btn">Continue →</div>
+            <div style="font-size:10px;color:var(--txD);text-align:center;margin-top:11px;line-height:1.6">By continuing you agree to Shootly's <span style="color:var(--vL)">Terms of Service</span> and <span style="color:var(--vL)">Privacy Policy</span></div>
+          </div>
+        </div>
+
+        <!-- 3: OTP -->
+        <div class="scr" id="s3">
+          <span class="back" onclick="go(2)">← Back</span>
+          <div class="sc" style="padding:0 16px 20px">
+            <div style="font-size:18px;font-weight:800;color:var(--tx);margin-bottom:3px">Verify your number</div>
+            <div style="font-size:11px;color:var(--txM);margin-bottom:14px">We sent a 6-digit code to +966 05X XXX XXXX</div>
+            <div style="display:flex;gap:5px;margin-bottom:22px"><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div></div>
+            <div style="display:flex;gap:7px;margin-bottom:12px">
+              <div class="inp" style="text-align:center;font-size:18px;font-weight:700;color:var(--v)">●</div><div class="inp" style="text-align:center;font-size:18px;font-weight:700;color:var(--v)">●</div><div class="inp" style="text-align:center;font-size:18px;font-weight:700;color:var(--v)">●</div><div class="inp" style="text-align:center;font-size:18px;font-weight:700;color:var(--v)">●</div><div class="inp" style="text-align:center;font-size:18px;font-weight:700;color:var(--txD)">●</div><div class="inp" style="text-align:center;font-size:18px;font-weight:700;color:var(--txD)">●</div>
+            </div>
+            <div style="font-size:11px;color:var(--txD);text-align:center;margin-bottom:22px">Didn't receive it? <span style="color:var(--vL);font-weight:600;cursor:pointer">Resend code (0:45)</span></div>
+            <div onclick="go(11)" class="btn">Verify & Enter Shootly →</div>
+            <div style="font-size:10px;color:var(--txD);text-align:center;margin-top:11px">Delivered via Unifonic SMS · Saudi PDPL compliant</div>
+          </div>
+        </div>
+
+        <!-- 4: CREATIVE REGISTER -->
+        <div class="scr" id="s4">
+          <span class="back" onclick="go(1)">← Back</span>
+          <div class="sc" style="padding:0 16px 20px">
+            <div style="font-size:18px;font-weight:800;color:var(--tx);margin-bottom:3px">Join as Creative</div>
+            <div style="font-size:11px;color:var(--txM);margin-bottom:14px">Step 1 of 6 — Select your creative type</div>
+            <div style="display:flex;gap:4px;margin-bottom:14px"><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div></div>
+            <div style="font-size:11px;color:var(--txM);margin-bottom:12px">Choose one. This is locked after KYC approval.</div>
+            <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:16px">
+              <div onclick="go(5)" class="card" style="cursor:pointer;border-color:var(--v);background:rgba(123,92,240,0.07)"><div style="display:flex;align-items:center;gap:11px"><span style="font-size:22px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-2.5h5L16 7"/><circle cx="12" cy="13.5" r="3.2"/></svg></span></span><div><div style="font-size:13px;font-weight:700;color:var(--vL)">Photographer</div><div style="font-size:10px;color:var(--txD)">Product · Fashion · Food · Events · Lifestyle</div></div><span style="margin-left:auto;color:var(--v);font-weight:700;font-size:14px">✓</span></div></div>
+              <div onclick="go(5)" class="card" style="cursor:pointer"><div style="display:flex;align-items:center;gap:11px"><span style="font-size:22px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 9.5l5-3v11l-5-3z"/></svg></span></span><div><div style="font-size:13px;font-weight:700;color:var(--tx)">Videographer</div><div style="font-size:10px;color:var(--txD)">Reels · Brand Films · Events · Cinematic</div></div></div></div>
+              <div onclick="go(5)" class="card" style="cursor:pointer"><div style="display:flex;align-items:center;gap:11px"><span style="font-size:22px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 4l1.5 14.5L11 17"/></svg></span></span><div><div style="font-size:13px;font-weight:700;color:var(--tx)">Graphic Designer</div><div style="font-size:10px;color:var(--txD)">Branding · Social Media · Packaging · Print</div></div></div></div>
+              <div onclick="go(5)" class="card" style="cursor:pointer"><div style="display:flex;align-items:center;gap:11px"><span style="font-size:22px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12.5 5.5l6 6"/></svg></span></span><div><div style="font-size:13px;font-weight:700;color:var(--tx)">Editor</div><div style="font-size:10px;color:var(--txD)">Video Edit · Retouching · Colour Grading</div></div></div></div>
+            </div>
+            <div onclick="go(5)" class="btn">Continue →</div>
+          </div>
+        </div>
+
+        <!-- 5: REGISTRATION STEP 2 — PERSONAL INFO -->
+        <div class="scr" id="s5">
+          <span class="back" onclick="go(4)">← Back</span>
+          <div class="sc" style="padding:0 16px 20px">
+            <div style="font-size:18px;font-weight:800;color:var(--tx);margin-bottom:3px">About you</div>
+            <div style="font-size:11px;color:var(--txM);margin-bottom:14px">Step 2 of 6 — Your profile details</div>
+            <div style="display:flex;gap:4px;margin-bottom:14px"><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div></div>
+            <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:4px">Full name <span style="color:var(--rd)">*</span></div><div class="inp" style="color:var(--txD)">e.g. Faisal Hamdan</div></div>
+            <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:4px">Mobile number <span style="color:var(--rd)">*</span></div><div class="row"><div class="inp" style="width:50px;flex-shrink:0;color:var(--txD);text-align:center">+966</div><div class="inp" style="color:var(--txD)">05X XXX XXXX</div></div></div>
+            <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:4px">City <span style="color:var(--rd)">*</span></div><div class="inp" style="color:var(--txD)">Select city ▾</div></div>
+            <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:4px">Years of experience <span style="color:var(--rd)">*</span></div><div class="inp" style="color:var(--txD)">e.g. 3 years ▾</div></div>
+            <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:4px">Bio <span style="color:var(--rd)">*</span> <span style="font-size:9px;color:var(--txD)">(max 300 characters)</span></div><textarea class="inp" style="height:60px;resize:none;font-size:11px" placeholder="Tell clients about your style and experience…"></textarea></div>
+            <div style="margin-bottom:16px"><div style="font-size:10px;color:var(--txD);margin-bottom:5px">Languages spoken <span style="color:var(--rd)">*</span></div><div style="display:flex;flex-wrap:wrap;gap:4px"><span class="tag" style="border-color:var(--v);color:var(--vL)">Arabic ✓</span><span class="tag">English</span><span class="tag">Other</span></div></div>
+            <div style="font-size:9px;color:var(--txD);margin-bottom:12px"><span style="color:var(--rd)">*</span> Required fields</div>
+            <div class="row"><div onclick="go(4)" class="btn-o" style="flex:1">← Back</div><div onclick="go(6)" class="btn" style="flex:2">Continue →</div></div>
+          </div>
+        </div>
+
+        <!-- 6: REGISTRATION STEP 3 — SPECIALTIES & RATE -->
+        <div class="scr" id="s6">
+          <span class="back" onclick="go(5)">← Back</span>
+          <div class="sc" style="padding:0 16px 20px">
+            <div style="font-size:18px;font-weight:800;color:var(--tx);margin-bottom:3px">Your specialties</div>
+            <div style="font-size:11px;color:var(--txM);margin-bottom:14px">Step 3 of 6 — Select what you offer</div>
+            <div style="display:flex;gap:4px;margin-bottom:14px"><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div></div>
+            <div style="font-size:11px;color:var(--txM);margin-bottom:10px">Select all that apply <span style="color:var(--rd)">*</span> (minimum 1)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px">
+              <span class="tag" style="border-color:var(--v);color:var(--vL)">Product Photography ✓</span>
+              <span class="tag" style="border-color:var(--v);color:var(--vL)">Fashion Editorial ✓</span>
+              <span class="tag">Food & Beverage</span>
+              <span class="tag">Portrait & Headshots</span>
+              <span class="tag">Real Estate</span>
+              <span class="tag">Event Photography</span>
+              <span class="tag">Lifestyle</span>
+              <span class="tag">Aerial / Drone</span>
+            </div>
+            <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:4px;font-weight:600">Set your day rate <span style="color:var(--rd)">*</span></div><div class="row" style="align-items:center;gap:8px"><div class="inp" style="color:var(--txD);flex:1">e.g. 800</div><span style="font-size:11px;color:var(--txM)">SAR / day</span></div></div>
+            <div style="margin-bottom:16px"><div style="font-size:10px;color:var(--txD);margin-bottom:4px;font-weight:600">Minimum booking duration <span style="color:var(--rd)">*</span></div><div class="inp" style="color:var(--txD)">Half day (4 hours) ▾</div></div>
+            <div class="row"><div onclick="go(5)" class="btn-o" style="flex:1">← Back</div><div onclick="go(7)" class="btn" style="flex:2">Continue →</div></div>
+          </div>
+        </div>
+
+        <!-- 7: REGISTRATION STEP 4 — PORTFOLIO -->
+        <div class="scr" id="s7">
+          <span class="back" onclick="go(6)">← Back</span>
+          <div class="sc" style="padding:0 16px 20px">
+            <div style="font-size:18px;font-weight:800;color:var(--tx);margin-bottom:3px">Your portfolio</div>
+            <div style="font-size:11px;color:var(--txM);margin-bottom:14px">Step 4 of 6 — Upload your best work</div>
+            <div style="display:flex;gap:4px;margin-bottom:14px"><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div></div>
+            <div style="font-size:10px;color:var(--txM);margin-bottom:12px;line-height:1.6">Upload 6–12 samples of your best work <span style="color:var(--rd)">*</span><br>Photos: JPG/PNG · Videos: MP4/MOV (max 60s) · Max 20MB per file</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:9px">
+              <div style="aspect-ratio:1;background:var(--obs3);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 9.5l5-3v11l-5-3z"/></svg></span><div style="position:absolute;top:3px;right:3px;background:var(--gr);border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff">✓</div></div>
+              <div style="aspect-ratio:1;background:var(--obs3);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-2.5h5L16 7"/><circle cx="12" cy="13.5" r="3.2"/></svg></span><div style="position:absolute;top:3px;right:3px;background:var(--gr);border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff">✓</div></div>
+              <div style="aspect-ratio:1;background:var(--obs3);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 9.5l5-3v11l-5-3z"/></svg></span><div style="position:absolute;top:3px;right:3px;background:var(--gr);border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff">✓</div></div>
+              <div style="aspect-ratio:1;background:var(--obs2);border:1px dashed var(--bd);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">+</div>
+              <div style="aspect-ratio:1;background:var(--obs2);border:1px dashed var(--bd);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">+</div>
+              <div style="aspect-ratio:1;background:var(--obs2);border:1px dashed var(--bd);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">+</div>
+            </div>
+            <div style="font-size:9px;color:var(--txD);margin-bottom:4px">3 of 6 minimum uploaded</div>
+            <div style="background:var(--obs3);border-radius:5px;height:5px;margin-bottom:12px"><div style="background:var(--v);width:50%;height:5px;border-radius:5px"></div></div>
+            <div style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);border-radius:8px;padding:8px 10px;font-size:9px;color:var(--g);margin-bottom:16px;line-height:1.5"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.01"/></svg></span> No watermarks with phone numbers, Instagram handles or contact info. Admin removes non-compliant content.</div>
+            <div class="row"><div onclick="go(6)" class="btn-o" style="flex:1">← Back</div><div onclick="go(8)" class="btn" style="flex:2">Continue →</div></div>
+          </div>
+        </div>
+
+        <!-- 8: REGISTRATION STEP 5 — KYC -->
+        <div class="scr" id="s8">
+          <span class="back" onclick="go(7)">← Back</span>
+          <div class="sc" style="padding:0 16px 20px">
+            <div style="font-size:18px;font-weight:800;color:var(--tx);margin-bottom:3px">Verify your identity</div>
+            <div style="font-size:11px;color:var(--txM);margin-bottom:14px">Step 5 of 6 — KYC, required for all creatives</div>
+            <div style="display:flex;gap:4px;margin-bottom:14px"><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--obs4)"></div></div>
+            <div style="font-size:10px;color:var(--txM);margin-bottom:14px;line-height:1.6">Your ID is reviewed by the Shootly team and never shared with clients. Stored securely on AWS Bahrain.</div>
+            <div class="card" style="margin-bottom:10px">
+              <div style="font-size:11px;font-weight:700;color:var(--tx);margin-bottom:8px">Saudi National ID <span style="color:var(--rd)">*</span></div>
+              <div style="background:var(--obs2);border:1px dashed var(--bd);border-radius:9px;padding:14px;text-align:center;margin-bottom:8px"><div style="font-size:18px;margin-bottom:4px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a4 4 0 0 1-5.7-5.7l9-9a3 3 0 0 1 4.2 4.2L11.5 19"/></svg></span></div><div style="font-size:9px;color:var(--txD)">Front side</div></div>
+              <div style="background:var(--obs2);border:1px dashed var(--bd);border-radius:9px;padding:14px;text-align:center"><div style="font-size:18px;margin-bottom:4px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a4 4 0 0 1-5.7-5.7l9-9a3 3 0 0 1 4.2 4.2L11.5 19"/></svg></span></div><div style="font-size:9px;color:var(--txD)">Back side</div></div>
+            </div>
+            <div style="font-size:10px;color:var(--txM);text-align:center;margin-bottom:9px">— or —</div>
+            <div class="card" style="margin-bottom:14px">
+              <div style="font-size:11px;font-weight:700;color:var(--tx);margin-bottom:8px">Iqama <span style="color:var(--rd)">*</span></div>
+              <div style="background:var(--obs2);border:1px dashed var(--bd);border-radius:9px;padding:14px;text-align:center;margin-bottom:8px"><div style="font-size:18px;margin-bottom:4px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a4 4 0 0 1-5.7-5.7l9-9a3 3 0 0 1 4.2 4.2L11.5 19"/></svg></span></div><div style="font-size:9px;color:var(--txD)">Front side</div></div>
+              <div style="background:var(--obs2);border:1px dashed var(--bd);border-radius:9px;padding:14px;text-align:center"><div style="font-size:18px;margin-bottom:4px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a4 4 0 0 1-5.7-5.7l9-9a3 3 0 0 1 4.2 4.2L11.5 19"/></svg></span></div><div style="font-size:9px;color:var(--txD)">Back side</div></div>
+            </div>
+            <div style="background:rgba(226,75,74,0.08);border:1px solid rgba(226,75,74,0.2);border-radius:9px;padding:9px 11px;font-size:9px;color:var(--rd);margin-bottom:16px;line-height:1.5">Under-18s cannot register as a creative on Shootly.</div>
+            <div class="row"><div onclick="go(7)" class="btn-o" style="flex:1">← Back</div><div onclick="go(9)" class="btn" style="flex:2">Submit for Review →</div></div>
+          </div>
+        </div>
+
+        <!-- 9: REGISTRATION STEP 6 — PACKAGES & PRICING -->
+        <div class="scr" id="s9">
+          <span class="back" onclick="go(8)">← Back</span>
+          <div class="sc" style="padding:0 16px 20px">
+            <div style="font-size:18px;font-weight:800;color:var(--tx);margin-bottom:3px">Set your packages</div>
+            <div style="font-size:11px;color:var(--txM);margin-bottom:14px">Step 6 of 6 — Pricing and availability</div>
+            <div style="display:flex;gap:4px;margin-bottom:14px"><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div></div>
+            <div style="font-size:10px;color:var(--txM);margin-bottom:14px;line-height:1.6">Set 3 packages. Clients choose one when booking. You can update these anytime.</div>
+            <div class="card" style="margin-bottom:9px;border-color:var(--v)">
+              <div style="font-size:10px;font-weight:700;color:var(--vL);margin-bottom:7px">Package 1 — Starter <span style="color:var(--rd)">*</span></div>
+              <div style="font-size:9px;color:var(--txD);margin-bottom:3px">Package name</div><div class="inp" style="color:var(--txD);margin-bottom:7px">e.g. Starter Pack</div>
+              <div style="font-size:9px;color:var(--txD);margin-bottom:3px">What's included</div><div class="inp" style="color:var(--txD);margin-bottom:7px">e.g. 1 Reel up to 60s, full edit</div>
+              <div style="font-size:9px;color:var(--txD);margin-bottom:3px">Price (SAR)</div><div class="inp" style="color:var(--txD)">e.g. 1,200</div>
+            </div>
+            <div class="card" style="margin-bottom:9px">
+              <div style="font-size:10px;font-weight:700;color:var(--txM);margin-bottom:7px">Package 2 — Growth <span style="color:var(--rd)">*</span></div>
+              <div style="font-size:9px;color:var(--txD);margin-bottom:3px">Package name</div><div class="inp" style="color:var(--txD);margin-bottom:7px">e.g. Growth Pack</div>
+              <div style="font-size:9px;color:var(--txD);margin-bottom:3px">What's included</div><div class="inp" style="color:var(--txD);margin-bottom:7px">e.g. 3 Reels, colour graded</div>
+              <div style="font-size:9px;color:var(--txD);margin-bottom:3px">Price (SAR)</div><div class="inp" style="color:var(--txD)">e.g. 3,000</div>
+            </div>
+            <div class="card" style="margin-bottom:14px">
+              <div style="font-size:10px;font-weight:700;color:var(--txM);margin-bottom:7px">Package 3 — Premium <span style="color:var(--rd)">*</span></div>
+              <div style="font-size:9px;color:var(--txD);margin-bottom:3px">Package name</div><div class="inp" style="color:var(--txD);margin-bottom:7px">e.g. Brand Pack</div>
+              <div style="font-size:9px;color:var(--txD);margin-bottom:3px">What's included</div><div class="inp" style="color:var(--txD);margin-bottom:7px">e.g. 5 Reels + 1 brand film</div>
+              <div style="font-size:9px;color:var(--txD);margin-bottom:3px">Price (SAR)</div><div class="inp" style="color:var(--txD)">e.g. 6,500</div>
+            </div>
+            <div style="font-size:10px;font-weight:700;color:var(--tx);margin-bottom:6px">Saudi IBAN for payouts <span style="color:var(--rd)">*</span></div>
+            <div class="inp" style="color:var(--txD);margin-bottom:14px">SA XX XXXX XXXX XXXX XXXX XXXX</div>
+            <div style="font-size:10px;font-weight:700;color:var(--tx);margin-bottom:8px">Availability</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;background:var(--obs1);border:1px solid var(--bd);border-radius:9px;padding:10px 12px;margin-bottom:16px">
+              <span style="font-size:11px;color:var(--txM)">Available for bookings</span>
+              <div style="width:36px;height:20px;background:var(--v);border-radius:10px;position:relative"><div style="position:absolute;right:2px;top:2px;width:16px;height:16px;background:#fff;border-radius:8px"></div></div>
+            </div>
+            <div class="row"><div onclick="go(8)" class="btn-o" style="flex:1">← Back</div><div onclick="go(10)" class="btn" style="flex:2">Submit Profile →</div></div>
+          </div>
+        </div>
+
+        <!-- 10: KYC PENDING -->
+        <div class="scr" id="s10">
+          <div class="sc" style="padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+            <div style="width:70px;height:70px;border-radius:35px;background:rgba(201,168,76,0.12);border:2px solid rgba(201,168,76,0.4);display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:18px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg></span></div>
+            <div style="font-size:20px;font-weight:800;color:var(--tx);margin-bottom:9px">Under Review</div>
+            <div style="font-size:11px;color:var(--txM);line-height:1.7;margin-bottom:7px">Your KYC documents have been submitted and are being reviewed by the Shootly team.</div>
+            <div style="font-size:10px;color:var(--txD);margin-bottom:26px">Review time: 1–3 business days.<br>You'll receive an SMS when approved.</div>
+            <div class="card" style="width:100%;text-align:left;margin-bottom:22px">
+              <div class="stitle">What happens next</div>
+              <div style="font-size:10px;color:var(--txM);line-height:1.9">1. Admin reviews your ID and portfolio<br>2. You receive an approval SMS<br>3. Your profile goes live to clients<br>4. You can start receiving bookings</div>
+            </div>
+            <div style="font-size:11px;color:var(--txD)">Questions? <span style="color:var(--vL);cursor:pointer;font-weight:600">Contact support →</span></div>
+          </div>
+        </div>
+
+        <!-- 6: HOME -->
+        <div class="scr" id="s11">
+          <div style="padding:11px 14px 0;background:var(--obs);flex-shrink:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <div><div style="font-size:8px;color:var(--txD);letter-spacing:1.2px;margin-bottom:2px">SAUDI CONTENT MARKETPLACE</div><div style="font-size:20px;font-weight:800;color:var(--tx)">shoot<span style="color:var(--v)">ly</span></div></div>
+              <div style="display:flex;gap:7px">
+                <div style="width:30px;height:30px;border-radius:8px;background:var(--obs3);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:13px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span></div>
+                <div onclick="go(22)" style="width:30px;height:30px;border-radius:15px;background:var(--obs3);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg></span></div>
+              </div>
+            </div>
+            <div style="background:var(--obs1);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:7px;margin-bottom:9px"><span style="font-size:13px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></span></span><span style="font-size:11px;color:var(--txD)">Search by name, specialty or city…</span></div>
+            <div style="display:flex;gap:5px;overflow-x:auto;padding-bottom:9px;scrollbar-width:none">
+              <div onclick="filt('all',this)" class="fp" style="background:var(--v);border:1px solid var(--v);border-radius:20px;padding:2px 9px;font-size:8px;font-weight:700;color:#fff;white-space:nowrap;cursor:pointer">All</div>
+              <div onclick="filt('ph',this)" class="fp" style="background:var(--vD);border:1px solid rgba(123,92,240,0.4);border-radius:20px;padding:2px 9px;font-size:8px;font-weight:700;color:var(--vL);white-space:nowrap;cursor:pointer">Photographers</div>
+              <div onclick="filt('vi',this)" class="fp" style="background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.4);border-radius:20px;padding:2px 9px;font-size:8px;font-weight:700;color:var(--gr);white-space:nowrap;cursor:pointer">Videographers</div>
+              <div onclick="filt('de',this)" class="fp" style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);border-radius:20px;padding:2px 9px;font-size:8px;font-weight:700;color:var(--g);white-space:nowrap;cursor:pointer">Designers</div>
+              <div onclick="filt('ed',this)" class="fp" style="background:rgba(155,130,243,0.15);border:1px solid rgba(155,130,243,0.4);border-radius:20px;padding:2px 9px;font-size:8px;font-weight:700;color:var(--vL);white-space:nowrap;cursor:pointer">Editors</div>
+            </div>
+          </div>
+          <div class="sc" style="padding:0 14px 8px" id="homeList"></div>
+          <div class="bnav">
+            <div class="bt on"><span class="ic"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></span></span><span class="lb">Discover</span></div>
+            <div class="bt" onclick="go(19)"><span class="ic"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span></span><span class="lb">Bookings</span></div>
+            <div class="bt" onclick="go(20)"><span class="ic"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.4A8.5 8.5 0 1 1 21 11.5z"/></svg></span></span><span class="lb">Chat</span></div>
+            <div class="bt" onclick="go(22)"><span class="ic"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg></span></span><span class="lb">Account</span></div>
+          </div>
+        </div>
+
+        <!-- 7: CREATIVE PROFILE -->
+        <div class="scr" id="s12">
+          <div class="sc" style="padding:0 14px 20px" id="profileC"></div>
+        </div>
+
+        <!-- 8-12: BOOKING STEPS -->
+        <div class="scr" id="s13"><div class="sc" style="padding:0 14px 16px" id="bk1"></div></div>
+        <div class="scr" id="s14"><div class="sc" style="padding:0 14px 16px" id="bk2"></div></div>
+        <div class="scr" id="s15"><div class="sc" style="padding:0 14px 16px" id="bk3"></div></div>
+        <div class="scr" id="s16"><div class="sc" style="padding:0 14px 16px" id="bk4"></div></div>
+        <div class="scr" id="s17"><div class="sc" style="padding:0 14px 16px" id="bk5"></div></div>
+
+        <!-- 13: CONFIRMED -->
+        <div class="scr" id="s18">
+          <div class="sc" style="padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+            <div style="width:70px;height:70px;border-radius:35px;background:rgba(34,197,94,0.12);border:2px solid rgba(34,197,94,0.4);display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:18px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg></span></div>
+            <div style="font-size:20px;font-weight:800;color:var(--tx);margin-bottom:9px">Booking Confirmed!</div>
+            <div style="font-size:11px;color:var(--txM);line-height:1.7;margin-bottom:6px">Your booking with Faisal Hamdan is confirmed and secured.</div>
+            <div style="font-size:10px;color:var(--txD);line-height:1.7;margin-bottom:24px">Funds are held in escrow. Released only when you approve the delivered content, or automatically after 48 hours.</div>
+            <div class="card" style="width:100%;text-align:left;margin-bottom:9px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:10px;color:var(--txD)">Booking reference</span><span style="font-size:13px;font-weight:800;color:var(--v)">SHT-10482</span></div>
+              <div class="divl"></div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:10px;color:var(--txD)">Creative</span><span style="font-size:10px;color:var(--tx);font-weight:600">Faisal Hamdan</span></div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:10px;color:var(--txD)">Package</span><span style="font-size:10px;color:var(--tx);font-weight:600">Starter Pack</span></div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:10px;color:var(--txD)">Shoot date</span><span style="font-size:10px;color:var(--tx);font-weight:600">15 Jul 2025</span></div>
+              <div class="divl"></div>
+              <div style="display:flex;justify-content:space-between"><span style="font-size:11px;font-weight:700;color:var(--tx)">Total in escrow</span><span style="font-size:15px;font-weight:800;color:var(--g)">1,380 SAR</span></div>
+            </div>
+            <div style="background:var(--vD);border:1px solid rgba(123,92,240,0.25);border-radius:9px;padding:9px 11px;font-size:10px;color:var(--vL);line-height:1.5;width:100%;margin-bottom:18px;text-align:left"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span> Faisal receives payment only after you approve his content delivery.</div>
+            <div onclick="go(19)" class="btn" style="margin-bottom:9px;width:100%">View My Bookings →</div>
+            <div onclick="go(20)" style="font-size:11px;color:var(--vL);cursor:pointer;font-weight:600">Message Faisal →</div>
+          </div>
+        </div>
+
+        <!-- 14: MY BOOKINGS -->
+        <div class="scr" id="s19">
+          <div class="sc" style="padding:14px">
+            <div style="font-size:18px;font-weight:800;color:var(--tx);margin-bottom:13px">My Bookings</div>
+            <div style="display:flex;gap:5px;margin-bottom:13px">
+              <div style="background:var(--v);border-radius:20px;padding:4px 12px;font-size:9px;font-weight:700;color:#fff">Active</div>
+              <div style="background:var(--obs1);border:1px solid var(--bd);border-radius:20px;padding:4px 12px;font-size:9px;font-weight:600;color:var(--txM)">Completed</div>
+              <div style="background:var(--obs1);border:1px solid var(--bd);border-radius:20px;padding:4px 12px;font-size:9px;font-weight:600;color:var(--txM)">Cancelled</div>
+            </div>
+            <div class="card" style="margin-bottom:9px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div class="av" style="width:32px;height:32px"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#1a2535"/><circle cx="30" cy="24" r="12" fill="#c8956b"/><ellipse cx="30" cy="38" rx="18" ry="14" fill="#2a3a4a"/></svg></div>
+                  <div><div style="font-size:12px;font-weight:700;color:var(--tx)">Faisal Hamdan</div><div style="font-size:9px;color:var(--txM)">Videographer · Reels & TikTok</div></div>
+                </div>
+                <span class="pv">Active</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:9px"><span style="font-size:10px;color:var(--txD)">SHT-10482 · 15 Jul 2025</span><span style="font-size:12px;font-weight:700;color:var(--g)">1,380 SAR</span></div>
+              <div onclick="go(20)" class="btn" style="padding:8px;font-size:11px">Open Chat</div>
+            </div>
+            <div class="card" style="margin-bottom:9px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div class="av" style="width:32px;height:32px"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#1e1a2e"/><circle cx="30" cy="24" r="12" fill="#d4956b"/><ellipse cx="30" cy="40" rx="20" ry="14" fill="#2a2040"/></svg></div>
+                  <div><div style="font-size:12px;font-weight:700;color:var(--tx)">Sara Al-Dosari</div><div style="font-size:9px;color:var(--txM)">Photographer · Product Photography</div></div>
+                </div>
+                <span class="pgr">Completed</span>
+              </div>
+              <div style="display:flex;justify-content:space-between"><span style="font-size:10px;color:var(--txD)">SHT-10391 · 8 Jul 2025</span><span style="font-size:12px;font-weight:700;color:var(--g)">920 SAR</span></div>
+            </div>
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div class="av" style="width:32px;height:32px"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#1a2a1a"/><circle cx="30" cy="24" r="12" fill="#c08060"/><ellipse cx="30" cy="40" rx="20" ry="14" fill="#253525"/></svg></div>
+                  <div><div style="font-size:12px;font-weight:700;color:var(--tx)">Lana Khalil</div><div style="font-size:9px;color:var(--txM)">Designer · Logo & Brand Identity</div></div>
+                </div>
+                <span style="background:rgba(226,75,74,0.15);border:1px solid rgba(226,75,74,0.3);color:var(--rd);border-radius:20px;padding:2px 9px;font-size:8px;font-weight:700">Cancelled</span>
+              </div>
+              <div style="font-size:10px;color:var(--txD)">SHT-10310 · 1 Jul 2025</div>
+            </div>
+          </div>
+          <div class="bnav">
+            <div class="bt" onclick="go(11)"><span class="ic"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></span></span><span class="lb">Discover</span></div>
+            <div class="bt on"><span class="ic"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span></span><span class="lb">Bookings</span></div>
+            <div class="bt" onclick="go(20)"><span class="ic"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.4A8.5 8.5 0 1 1 21 11.5z"/></svg></span></span><span class="lb">Chat</span></div>
+            <div class="bt" onclick="go(22)"><span class="ic"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg></span></span><span class="lb">Account</span></div>
+          </div>
+        </div>
+
+        <!-- 15: CHAT -->
+        <div class="scr" id="s20">
+          <div class="hdr">
+            <span onclick="go(19)" style="color:var(--vL);font-size:12px;font-weight:600;cursor:pointer">←</span>
+            <div class="av" style="width:34px;height:34px;border-color:var(--v);border-width:2px"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#1a2535"/><circle cx="30" cy="24" r="12" fill="#c8956b"/><ellipse cx="30" cy="38" rx="18" ry="14" fill="#2a3a4a"/></svg></div>
+            <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--tx)">Faisal Hamdan</div><div style="font-size:9px;color:var(--gr)">● Online · Videographer</div></div>
+            <div style="background:var(--obs3);border:1px solid var(--bd);border-radius:7px;padding:3px 9px;font-size:9px;color:var(--txM)">SHT-10482</div>
+            <div style="background:var(--obs3);border:1px solid var(--bd);border-radius:7px;padding:3px 8px;font-size:13px;color:var(--txM);cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">⋯</div>
+            <div style="position:absolute;top:48px;right:14px;background:var(--obs2);border:1px solid var(--bd);border-radius:9px;padding:5px;display:none;z-index:10;min-width:140px;box-shadow:0 8px 24px rgba(0,0,0,0.4)">
+              <div style="padding:8px 10px;font-size:10px;color:var(--rd);cursor:pointer;border-radius:6px;display:flex;align-items:center;gap:7px">
+                <svg viewBox="0 0 24 24" style="width:13px;height:13px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22V15"/></svg>
+                Report this conversation
+              </div>
+              <div style="height:1px;background:var(--obs4);margin:3px 0"></div>
+              <div style="padding:8px 10px;font-size:10px;color:var(--txM);cursor:pointer;border-radius:6px;display:flex;align-items:center;gap:7px">
+                <svg viewBox="0 0 24 24" style="width:13px;height:13px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>
+                View booking timeline
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--obs3);padding:7px 14px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;border-bottom:1px solid var(--bd)">
+            <div><div style="font-size:9px;color:var(--txD)">Reels & TikTok — Starter Pack · 15 Jul 2025</div><div style="font-size:9px;color:var(--txM)">Half day · Client provides location</div></div>
+            <span class="pv">Active</span>
+          </div>
+          <div class="sc" style="padding:11px 14px;display:flex;flex-direction:column;gap:9px">
+            <div style="background:var(--obs2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px;display:flex;align-items:flex-start;gap:8px;margin-bottom:2px">
+              <span style="color:var(--vL);flex-shrink:0;margin-top:1px"><svg viewBox="0 0 24 24" style="width:14px;height:14px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16v.01"/></svg></span>
+              <div style="font-size:9px;color:var(--txM);line-height:1.6">Keep it professional — this conversation is part of the permanent booking record and visible to both of you at any time. Use the <strong style="color:var(--tx)">⋯</strong> menu above to report anything inappropriate.</div>
+            </div>
+            <div style="text-align:center;font-size:9px;color:var(--txD);padding:4px 12px;background:var(--obs3);border-radius:10px;margin:0 auto">Booking confirmed · 12 Jul, 10:22am</div>
+            <div style="display:flex;gap:7px;align-items:flex-end">
+              <div class="av" style="width:26px;height:26px"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#1a2535"/><circle cx="30" cy="24" r="12" fill="#c8956b"/></svg></div>
+              <div style="max-width:210px"><div style="background:var(--obs2);border:1px solid var(--bd);border-radius:11px 11px 11px 2px;padding:9px 11px"><div style="font-size:10px;color:var(--tx);line-height:1.5">Ahlan Noura! Excited to work together. Could you share more about the brand aesthetic? Warm or cooler tones?</div></div><div style="font-size:8px;color:var(--txD);margin-top:3px;padding-left:3px">10:24am · Faisal Hamdan</div></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end">
+              <div style="max-width:210px"><div style="background:var(--vD);border:1px solid rgba(123,92,240,0.3);border-radius:11px 11px 2px 11px;padding:9px 11px"><div style="font-size:10px;color:var(--tx);line-height:1.5">Warm tones for sure. We sell organic skincare — earthy, natural, clean. I'll send a moodboard now.</div></div><div style="font-size:8px;color:var(--txD);margin-top:3px;text-align:right;padding-right:3px">10:31am · You</div></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end">
+              <div style="max-width:210px"><div style="background:var(--vD);border:1px solid rgba(123,92,240,0.3);border-radius:11px 11px 2px 11px;padding:9px 11px"><div style="background:var(--obs3);border:1px solid var(--bd);border-radius:7px;padding:7px 9px;display:flex;align-items:center;gap:7px"><span style="font-size:16px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg></span></span><div><div style="font-size:9px;font-weight:600;color:var(--tx)">skincare_moodboard.pdf</div><div style="font-size:8px;color:var(--txD)">2.4 MB</div></div></div></div><div style="font-size:8px;color:var(--txD);margin-top:3px;text-align:right;padding-right:3px">10:32am · You</div></div>
+            </div>
+            <div style="display:flex;gap:7px;align-items:flex-end">
+              <div class="av" style="width:26px;height:26px"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#1a2535"/><circle cx="30" cy="24" r="12" fill="#c8956b"/></svg></div>
+              <div style="max-width:210px"><div style="background:var(--obs2);border:1px solid var(--bd);border-radius:11px 11px 11px 2px;padding:9px 11px"><div style="font-size:10px;color:var(--tx);line-height:1.5">Perfect! I'll bring a warm LED panel and natural props. Will the products be ready at the location?</div></div><div style="font-size:8px;color:var(--txD);margin-top:3px;padding-left:3px">10:38am · Faisal Hamdan</div></div>
+            </div>
+            <div style="text-align:center;background:rgba(201,168,76,0.09);border:1px solid rgba(201,168,76,0.22);border-radius:9px;padding:6px 9px">
+              <div style="font-size:9px;color:var(--g);line-height:1.5"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.01"/></svg></span> Keep all communication on Shootly. Sharing contact details or booking outside the platform violates our Terms of Service.</div>
+            </div>
+            <div style="display:flex;justify-content:flex-end">
+              <div style="max-width:210px"><div style="background:var(--vD);border:1px solid rgba(123,92,240,0.3);border-radius:11px 11px 2px 11px;padding:9px 11px"><div style="font-size:10px;color:var(--tx)">Yes, everything will be ready. See you at 9am on the 15th! <span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V6a1.5 1.5 0 1 1 3 0v5M12 11V4a1.5 1.5 0 1 1 3 0v7M15 11V6a1.5 1.5 0 1 1 3 0v6c0 4-2 6-5 6h-2c-3 0-5-2-6-5l-1.5-3a1.3 1.3 0 0 1 2.3-1.2L7 11"/></svg></span></div></div><div style="font-size:8px;color:var(--txD);margin-top:3px;text-align:right;padding-right:3px">10:40am · You</div></div>
+            </div>
+          </div>
+          <div style="background:var(--obs1);border-top:1px solid var(--bd);padding:9px 13px;display:flex;align-items:center;gap:7px;flex-shrink:0">
+            <div style="background:var(--obs3);border:1px solid var(--bd);border-radius:22px;flex:1;padding:8px 12px;font-size:10px;color:var(--txD)">Type a message…</div>
+            <div style="background:var(--obs3);border:1px solid var(--bd);border-radius:9px;padding:6px 8px;font-size:13px;cursor:pointer"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a4 4 0 0 1-5.7-5.7l9-9a3 3 0 0 1 4.2 4.2L11.5 19"/></svg></span></div>
+            <div style="background:var(--v);border-radius:9px;padding:6px 11px;font-size:12px;cursor:pointer;color:#fff;font-weight:700">↑</div>
+          </div>
+          <div style="background:var(--obs2);border-top:1px solid var(--bd);padding:8px 13px;display:flex;gap:7px;flex-shrink:0">
+            <div style="flex:1;background:var(--obs3);border:1px solid var(--bd);border-radius:9px;padding:8px;text-align:center;font-size:9px;font-weight:700;color:var(--txM);cursor:pointer">Raise Dispute</div>
+            <div onclick="go(21)" style="flex:2;background:var(--gr);border-radius:9px;padding:8px;text-align:center;font-size:9px;font-weight:700;color:#fff;cursor:pointer">Approve & Release Funds</div>
+          </div>
+        </div>
+
+        <!-- 16: CONTENT APPROVAL -->
+        <div class="scr" id="s21">
+          <div class="hdr">
+            <span onclick="go(20)" style="color:var(--vL);font-size:12px;font-weight:600;cursor:pointer">←</span>
+            <div><div style="font-size:13px;font-weight:700;color:var(--tx)">Content Delivered</div><div style="font-size:9px;color:var(--txM)">SHT-10482 · Faisal Hamdan</div></div>
+          </div>
+          <div class="sc" style="padding:14px">
+            <div style="background:rgba(34,197,94,0.09);border:1px solid rgba(34,197,94,0.28);border-radius:9px;padding:9px 11px;margin-bottom:13px;font-size:10px;color:var(--gr);line-height:1.5"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></span> Faisal has marked this booking as delivered. Please review the content and approve to release payment.</div>
+            <div class="stitle">Delivered files</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:13px">
+              <div style="aspect-ratio:1;background:var(--obs3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 9.5l5-3v11l-5-3z"/></svg></span></div>
+              <div style="aspect-ratio:1;background:var(--obs4);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 9.5l5-3v11l-5-3z"/></svg></span></div>
+              <div style="aspect-ratio:1;background:var(--obs3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span></div>
+            </div>
+            <div class="card" style="margin-bottom:13px">
+              <div style="font-size:10px;color:var(--txD);margin-bottom:4px">Note from Faisal</div>
+              <div style="font-size:11px;color:var(--txM);line-height:1.6">"All 3 Reels delivered as agreed. Warm-toned grade and Arabic captions included. Let me know if any tweaks needed!"</div>
+            </div>
+            <div style="background:rgba(201,168,76,0.09);border:1px solid rgba(201,168,76,0.22);border-radius:9px;padding:9px;margin-bottom:13px;font-size:10px;color:var(--g);line-height:1.5">⏱️ Auto-release in <strong>47h 22m</strong> if no action is taken</div>
+            <div onclick="go(19)" class="btn-gr" style="margin-bottom:9px">✓ Approve & Release 1,380 SAR</div>
+            <div class="btn-o">Raise a Dispute</div>
+          </div>
+        </div>
+
+        <!-- 17: ACCOUNT -->
+        <div class="scr" id="s22">
+          <div class="sc" style="padding:14px">
+            <div style="display:flex;align-items:center;gap:11px;margin-bottom:18px;padding-bottom:15px;border-bottom:1px solid var(--obs3)">
+              <div class="av" style="width:52px;height:52px;border-color:var(--v);border-width:2px"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#1e1a2e"/><circle cx="30" cy="24" r="12" fill="#d4956b"/><ellipse cx="30" cy="40" rx="20" ry="14" fill="#2a2040"/></svg></div>
+              <div><div style="font-size:15px;font-weight:800;color:var(--tx)">Noura Al-Fahad</div><div style="font-size:10px;color:var(--txM)">Client Account · Riyadh</div><div style="font-size:9px;color:var(--txD)">Member since June 2025</div></div>
+            </div>
+            <div style="display:flex;gap:9px;margin-bottom:16px">
+              <div class="card" style="flex:1;text-align:center"><div style="font-size:18px;font-weight:800;color:var(--v)">3</div><div style="font-size:9px;color:var(--txD)">Bookings</div></div>
+              <div class="card" style="flex:1;text-align:center"><div style="font-size:18px;font-weight:800;color:var(--g)">2,300</div><div style="font-size:9px;color:var(--txD)">SAR spent</div></div>
+            </div>
+            <div class="stitle">Account settings</div>
+            <div class="card" style="margin-bottom:9px">
+              ${['Edit profile','Change mobile number','Notification preferences','Language (العربية / English)','Payment methods','Transaction history'].map(i=>`<div style="padding:10px 0;border-bottom:1px solid var(--obs3);display:flex;justify-content:space-between;align-items:center;cursor:pointer"><span style="font-size:11px;color:var(--txM)">${i}</span><span style="color:var(--txD);font-size:12px">›</span></div>`).join('')}
+            </div>
+            <div class="card" style="margin-bottom:18px">
+              ${['Help & Support','Terms of Service','Privacy Policy'].map(i=>`<div style="padding:10px 0;border-bottom:1px solid var(--obs3);display:flex;justify-content:space-between;align-items:center;cursor:pointer"><span style="font-size:11px;color:var(--txM)">${i}</span><span style="color:var(--txD);font-size:12px">›</span></div>`).join('')}
+              <div style="padding:10px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer"><span style="font-size:11px;color:var(--rd)">Sign out</span><span style="color:var(--txD);font-size:12px">›</span></div>
+            </div>
+            <div style="font-size:9px;color:var(--txD);text-align:center">Shootly v2.0 · Saudi PDPL Compliant · AWS Bahrain (me-south-1)</div>
+          </div>
+          <div class="bnav">
+            <div class="bt" onclick="go(11)"><span class="ic"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></span></span><span class="lb">Discover</span></div>
+            <div class="bt" onclick="go(19)"><span class="ic"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span></span><span class="lb">Bookings</span></div>
+            <div class="bt" onclick="go(20)"><span class="ic"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.4A8.5 8.5 0 1 1 21 11.5z"/></svg></span></span><span class="lb">Chat</span></div>
+            <div class="bt on"><span class="ic"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg></span></span><span class="lb">Account</span></div>
+          </div>
+        </div>
+
+        <!-- 23: CUSTOM QUOTE REQUEST -->
+        <div class="scr" id="s23">
+          <div class="sc" style="padding:0 14px 16px" id="customQuote"></div>
+        </div>
+
+      </div><!-- /scr-inner -->
+    </div><!-- /device -->
+
+    <!-- FEEDBACK -->
+    <div class="feedback">
+      <div class="feedback-title" id="fbTitle">Feedback for Screen 1: Splash Screen</div>
+      <textarea class="fb-textarea" id="fbText" placeholder="Type your feedback for this screen here — what to change, what to keep, what's missing…"></textarea>
+      <div class="fb-hint">Your notes are saved locally in the browser. When done reviewing, share your notes with Loosh.</div>
+    </div>
+
+  </div><!-- /phone-wrap -->
+</div><!-- /layout -->
+
+<script>
+const T=[
+  {id:0,nm:'Faisal Hamdan',role:'Videographer',city:'Jeddah',spec:'Reels & TikTok Specialist',type:'vi',rating:4.9,rev:119,badge:'gold',bt:'Top Rated',tags:['Reels','TikTok','4K'],bg:'#1a2535',sk:'#c8956b',bd2:'#2a3a4a',bio:'Short-form video specialist based in Jeddah. Expert in hook-based content and brand storytelling for social media.',hl:['119 completed bookings','Avg 4.9 star rating','< 1h response time','Saudi brand specialist'],pkgs:[{n:'Starter Pack',d:'1 Reel up to 60s, full edit',p:1200},{n:'Growth Pack',d:'3 Reels, colour graded + captions',p:3000},{n:'Brand Pack',d:'5 Reels + 1 brand film, full post',p:6500}],ao:['Extra revision · 150 SAR','Arabic subtitles · 200 SAR','Drone footage · 500 SAR']},
+  {id:1,nm:'Sara Al-Dosari',role:'Photographer',city:'Riyadh',spec:'Product & Lifestyle',type:'ph',rating:4.8,rev:94,badge:'violet',bt:'Photographer',tags:['Product','Flat Lay','Studio'],bg:'#1e1a2e',sk:'#d4956b',bd2:'#2a2040',bio:'Product and lifestyle photographer with a clean editorial aesthetic. Riyadh studio, same-day edited previews.',hl:['Studio setup included','Same-day previews','94 five-star bookings','E-commerce specialist'],pkgs:[{n:'10 Shots',d:'10 edited images, 2 setups',p:800},{n:'25 Shots',d:'25 edited, 4 setups, 2 looks',p:1600},{n:'Full Day',d:'Unlimited shots, full edit suite',p:2800}],ao:['BG removal · 100 SAR','White BG setup · 150 SAR','Rush delivery · 200 SAR']},
+  {id:2,nm:'Lana Khalil',role:'Graphic Designer',city:'Riyadh',spec:'Social Media & Branding',type:'de',rating:4.9,rev:67,badge:'gold',bt:'Top Rated',tags:['Branding','Instagram','Packaging'],bg:'#1a2a1a',sk:'#c08060',bd2:'#253525',bio:'Visual brand identity designer specialising in Arabic-English bilingual design and social media content systems.',hl:['AR/EN bilingual design','Figma source files','67 brand projects done','Logo + brand guide delivery'],pkgs:[{n:'Social Kit',d:'10 Instagram templates + covers',p:600},{n:'Brand Starter',d:'Logo, colours, fonts, 5 templates',p:1800},{n:'Full Identity',d:'Complete brand guide + all assets',p:4500}],ao:['Extra templates · 80 SAR each','Print-ready files · 150 SAR','Rush 24h · 300 SAR']},
+  {id:3,nm:'Omar Siddiqui',role:'Videographer',city:'Riyadh',spec:'Cinematic & Brand Films',type:'vi',rating:4.7,rev:42,badge:'violet',bt:'Videographer',tags:['Cinematic','Brand Film','4K'],bg:'#20181a',sk:'#b07850',bd2:'#301820',bio:'Cinematic videographer with full lighting rig and 4K setup. Specialises in brand films and product reveals.',hl:['4K cinema output','Full lighting rig','Colour grading included','Brand film specialist'],pkgs:[{n:'Product Reveal',d:'60s product video, grade + music',p:2000},{n:'Brand Film',d:'90s brand story, full production',p:4500},{n:'Campaign Pack',d:'3x 30s ads + 1x 60s hero film',p:8000}],ao:['Drone · 600 SAR','Voice-over · 250 SAR','Extra location · 400 SAR']},
+  {id:4,nm:'Mohammed Al-Ghamdi',role:'Photographer',city:'Dammam',spec:'Commercial & Portrait',type:'ph',rating:4.6,rev:55,badge:'violet',bt:'Photographer',tags:['Commercial','Portrait','Brand'],bg:'#1a1a2a',sk:'#c8a070',bd2:'#252535',bio:'Commercial photographer based in Dammam. 5 years experience with major Saudi retail and F&B brands.',hl:['Dammam + Eastern Province','5 yrs commercial work','Retouching included','F&B & retail specialist'],pkgs:[{n:'Portrait Session',d:'15 edited portraits, 1 look',p:700},{n:'Brand Shoot',d:'30 commercial images, 3 setups',p:1400},{n:'Campaign Day',d:'Full day, unlimited, art direction',p:3000}],ao:['Extra retouching · 100 SAR','On-site printing · 200 SAR','BTS video · 350 SAR']},
+  {id:5,nm:'Nadia Turki',role:'Editor',city:'Riyadh',spec:'Video Edit & Colour Grading',type:'ed',rating:4.8,rev:88,badge:'gold',bt:'Top Rated',tags:['Reels Edit','Colour Grade','Captions'],bg:'#201520',sk:'#c89070',bd2:'#35203a',bio:'Post-production editor specialising in Reels, TikTok and cinematic colour grading. Remote delivery within 48h.',hl:['Remote — all KSA','48h standard turnaround','Rush 24h available','AR/EN bilingual captions'],pkgs:[{n:'Single Reel',d:'1 video up to 60s, full edit',p:350},{n:'Reel Pack x5',d:'5 Reels, consistent grade',p:1500},{n:'Monthly Retainer',d:'12 Reels/month, priority queue',p:3200}],ao:['Arabic captions · 80 SAR','Extra revision · 100 SAR','Thumbnail design · 120 SAR']},
+  {id:6,nm:'Khalid Al-Harbi',role:'Graphic Designer',city:'Jeddah',spec:'Packaging & Print Design',type:'de',rating:4.7,rev:39,badge:'violet',bt:'Designer',tags:['Packaging','Labels','Print'],bg:'#1a2520',sk:'#b88050',bd2:'#253028',bio:'Packaging and print design specialist. Works with F&B, cosmetics and lifestyle brands across Saudi Arabia.',hl:['Print-ready file delivery','CMYK certified','Arabic calligraphy option','Jeddah + Riyadh clients'],pkgs:[{n:'Label Design',d:'1 product label, print-ready',p:500},{n:'Packaging Suite',d:'Box + label + bag design',p:1600},{n:'Full Brand Pack',d:'All packaging + brand guide',p:3800}],ao:['3D mockup · 200 SAR','Arabic calligraphy · 300 SAR','Dieline setup · 150 SAR']},
+  {id:7,nm:'Aisha Al-Rashidi',role:'Photographer',city:'Riyadh',spec:'Food & Beverage Photography',type:'ph',rating:4.9,rev:71,badge:'gold',bt:'Top Rated',tags:['Food','F&B','Menu'],bg:'#1a1520',sk:'#d4a080',bd2:'#252030',bio:'Food and beverage photographer with a warm editorial aesthetic. Works with restaurants, cafés and delivery brands.',hl:['Warm editorial food style','30+ restaurant clients','Menu photography expert','Same-day preview delivery'],pkgs:[{n:'Menu Starter',d:'20 hero shots, food styled',p:1000},{n:'Full Menu',d:'50 images, full food styling',p:2200},{n:'Brand Refresh',d:'80 images + lifestyle shots',p:3800}],ao:['Food styling · 400 SAR','Props sourcing · 150 SAR','Video reel · 600 SAR']},
+  {id:8,nm:'Tariq Mansour',role:'Videographer',city:'Riyadh',spec:'Events & Behind the Scenes',type:'vi',rating:4.6,rev:33,badge:'violet',bt:'Videographer',tags:['Events','BTS','Highlights'],bg:'#181820',sk:'#b87850',bd2:'#222230',bio:'Event videographer capturing launch events, brand activations and BTS content. GACA-licensed drone operator.',hl:['Same-day highlight reel','Drone licensed (GACA)','Multi-camera setups','Launch event specialist'],pkgs:[{n:'Event Highlight',d:'60s highlight reel, same day',p:1500},{n:'Full Event',d:'2h coverage + 2 edited reels',p:3000},{n:'Campaign BTS',d:'Full day BTS + brand film',p:5500}],ao:['Drone · 500 SAR','Second camera · 400 SAR','Live stream · 600 SAR']},
+  {id:9,nm:'Reem Al-Otaibi',role:'Editor',city:'Jeddah',spec:'Photo Retouching & Batch Edit',type:'ed',rating:4.7,rev:56,badge:'violet',bt:'Editor',tags:['Retouching','Batch','E-commerce'],bg:'#1a2020',sk:'#c89878',bd2:'#253030',bio:'Photo retouching specialist for e-commerce and product catalogues. Fast turnaround, consistent colour matching.',hl:['E-commerce specialist','Batch edit 50+ images','Consistent colour match','48h standard delivery'],pkgs:[{n:'10 Images',d:'10 retouched, BG removed',p:200},{n:'50 Images',d:'50 retouched, colour matched',p:800},{n:'100 Images',d:'100 images, express 48h',p:1400}],ao:['Ghost mannequin · 30 SAR','Drop shadow · 20 SAR','Rush 24h · 200 SAR']}
+];
+
+const SIDS=['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13','s14','s15','s16','s17','s18','s19','s20','s21','s22','s23'];
+const SNAMES=['Splash Screen','Welcome','Client Registration','OTP Verification','Creative Reg — Step 1: Creative Type','Creative Reg — Step 2: Personal Info','Creative Reg — Step 3: Specialties','Creative Reg — Step 4: Portfolio','Creative Reg — Step 5: KYC / ID','Creative Reg — Step 6: Packages','KYC Pending','Home — Discovery','Creative Profile','Booking Step 1: Subcategory','Booking Step 2: Brief & References','Booking Step 3: Logistics','Booking Step 4: Package & Add-ons','Booking Step 5: Review & Pay','Booking Confirmed','My Bookings','In-App Chat','Content Approval','My Account','Request Custom Quote'];
+const SDESCS=['First thing a user sees when they open the app','User chooses whether they are a client or creative','Client enters their details to create an account','6-digit OTP sent via Unifonic SMS to verify mobile number','Creative selects their type — Photographer, Videographer, Designer or Editor','Creative enters their name, city, experience, bio and languages','Creative selects their subcategories, day rate and minimum booking duration','Creative uploads 6–12 portfolio samples — photos and short videos','Creative submits National ID or Iqama for identity verification','Creative sets 3 packages with pricing and their Saudi IBAN for payouts','Creative waits 1–3 days for admin to review KYC before going live','Client browsing and filtering all available verified creatives','Full creative profile as seen by a client — no external contact info','Client selects the type of content they need','Client describes their vision and pastes reference links','Client specifies date, duration, location and logistics','Client selects a package and optional add-ons','Final review with full cost breakdown and payment methods','Booking is confirmed — funds locked in escrow','Client dashboard showing all active and past bookings','Real-time chat between client and creative — locked to booking','Client reviews delivered content and approves escrow release','Client account settings, history and preferences','Client requests a custom-scoped quote when no standard package fits'];
+
+let cur=0;
+let selPkg=0;
+const feedback={};
+
+function avSVG(t,size=38,bc='var(--bd)',bw=2){return`<div class="av" style="width:${size}px;height:${size}px;border-color:${bc};border-width:${bw}px"><svg viewBox="0 0 60 60"><rect width="60" height="60" fill="${t.bg}"/><circle cx="30" cy="24" r="12" fill="${t.sk}"/><ellipse cx="30" cy="38" rx="18" ry="14" fill="${t.bd2}"/></svg></div>`;}
+
+function go(i){
+  // save current feedback
+  feedback[cur]=document.getElementById('fbText').value;
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById(SIDS[i]).classList.add('on');
+  document.querySelectorAll('.slink').forEach((l,j)=>l.classList.toggle('on',j===i));
+  document.getElementById('sname').textContent=SNAMES[i];
+  document.getElementById('sdesc').textContent=SDESCS[i];
+  document.getElementById('nc').textContent=`${i+1} / ${SIDS.length}`;
+  document.getElementById('fbTitle').textContent=`Feedback for Screen ${i+1}: ${SNAMES[i]}`;
+  document.getElementById('fbText').value=feedback[i]||'';
+  cur=i;
+  if(i===11) buildHome();
+  if(i===12) buildProfile(T[0]);
+  if(i===13) bk1();
+  if(i===14) bk2();
+  if(i===15) bk3();
+  if(i===16) bk4();
+  if(i===17) bk5();
+  if(i===23) buildCustomQuote();
+}
+
+function prev(){if(cur>0)go(cur-1);}
+function next(){if(cur<SIDS.length-1)go(cur+1);}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')prev();if(e.key==='ArrowRight')next();});
+
+function filt(type,el){
+  document.querySelectorAll('.fp').forEach(p=>{p.style.opacity='0.55';p.style.transform='scale(1)';});
+  el.style.opacity='1';el.style.transform='scale(1.04)';
+  buildHome(type==='all'?null:type);
+}
+
+function buildHome(ft){
+  const ts=ft?T.filter(t=>t.type===ft):T;
+  document.getElementById('homeList').innerHTML=`<div style="font-size:9px;color:var(--txD);margin:7px 0 9px">${ts.length} verified creative available</div>`+
+  ts.map(t=>`<div onclick="goPro(${t.id})" style="background:var(--obs1);border:1px solid var(--bd);border-radius:13px;padding:11px;margin-bottom:9px;cursor:pointer">
+    <div style="display:flex;align-items:flex-start;gap:9px;margin-bottom:7px">
+      ${avSVG(t,40)}
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px">
+          <span style="font-size:12px;font-weight:700;color:var(--tx)">${t.nm}</span>
+          ${t.badge==='gold'?`<span class="pg">${t.bt}</span>`:''}
+        </div>
+        <div style="font-size:9px;color:var(--txM)">${t.role} · ${t.city}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:13px;font-weight:800;color:var(--g)">${t.pkgs[0].p.toLocaleString()}</div>
+        <div style="font-size:8px;color:var(--txD)">SAR from</div>
+      </div>
+    </div>
+    <div style="font-size:9px;color:var(--txM);margin-bottom:6px">${t.spec}</div>
+    <div style="margin-bottom:7px">${t.tags.map(tg=>`<span class="tag">${tg}</span>`).join('')}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:7px;border-top:1px solid var(--obs3)">
+      <span style="font-size:10px;color:var(--g);font-weight:700">★ ${t.rating}</span>
+      <span style="font-size:8px;color:var(--txD)">${t.rev} reviews</span>
+      <span style="font-size:8px;color:var(--txD)"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="currentColor" stroke="none"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span> &lt;1h</span>
+      <div style="background:var(--v);border-radius:7px;padding:5px 10px;color:#fff;font-size:9px;font-weight:700">View Profile</div>
+    </div>
+  </div>`).join('');
+}
+
+function goPro(id){buildProfile(T[id]);go(12);}
+
+function buildProfile(t){
+  document.getElementById('profileC').innerHTML=`
+    <span class="back" onclick="go(11)">← Back to Discovery</span>
+    <div class="card" style="text-align:center;margin-bottom:9px">
+      <div style="display:flex;justify-content:center;margin-bottom:9px">${avSVG(t,66,'var(--v)',3)}</div>
+      <div style="display:flex;justify-content:center;gap:5px;margin-bottom:7px">${t.badge==='gold'?`<span class="pg">${t.bt}</span>`:''}<span class="pgr">✓ KYC Verified</span></div>
+      <div style="font-size:17px;font-weight:800;color:var(--tx)">${t.nm}</div>
+      <div style="font-size:10px;color:var(--txM);margin-bottom:2px">${t.role} · 📍 ${t.city}</div>
+      <div style="font-size:9px;color:var(--txD);margin-bottom:11px">5 years experience · Member since 2024</div>
+      <div style="display:flex;justify-content:space-around;padding-top:11px;border-top:1px solid var(--obs3)">
+        <div style="text-align:center"><div style="font-size:15px;font-weight:800;color:var(--g)">★ ${t.rating}</div><div style="font-size:8px;color:var(--txD)">Rating</div></div>
+        <div style="text-align:center"><div style="font-size:15px;font-weight:800;color:var(--tx)">${t.rev}</div><div style="font-size:8px;color:var(--txD)">Bookings</div></div>
+        <div style="text-align:center"><div style="font-size:12px;font-weight:800;color:var(--tx)"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="currentColor" stroke="none"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span> &lt;1h</div><div style="font-size:8px;color:var(--txD)">Response</div></div>
+        <div style="text-align:center"><div style="font-size:12px;font-weight:800;color:var(--tx)">4h</div><div style="font-size:8px;color:var(--txD)">Min. booking</div></div>
+      </div>
+    </div>
+    <div style="background:rgba(226,75,74,0.08);border:1px solid rgba(226,75,74,0.2);border-radius:9px;padding:7px 11px;margin-bottom:9px;font-size:9px;color:var(--rd)">🚫 No social media links · No phone number · No email · Contact via Shootly chat only</div>
+    <div class="card" style="margin-bottom:8px"><div class="stitle">Highlights</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">${t.hl.map(h=>`<div style="background:var(--obs3);border-radius:6px;padding:6px 8px;font-size:9px;color:var(--txM)">✓ ${h}</div>`).join('')}</div></div>
+    <div class="card" style="margin-bottom:8px"><div class="stitle">About ${t.nm.split(' ')[0]}</div><div style="font-size:10px;color:var(--txM);line-height:1.7">${t.bio}</div></div>
+    <div class="card" style="margin-bottom:8px">
+      <div class="stitle">Portfolio</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:6px">
+        <div style="aspect-ratio:1;background:var(--obs3);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 9.5l5-3v11l-5-3z"/></svg></span></div>
+        <div style="aspect-ratio:1;background:var(--obs4);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 9.5l5-3v11l-5-3z"/></svg></span></div>
+        <div style="aspect-ratio:1;background:var(--obs3);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span></div>
+        <div style="aspect-ratio:1;background:var(--obs4);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg></span></div>
+        <div style="aspect-ratio:1;background:var(--obs3);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="currentColor" stroke="none"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg></span></div>
+        <div style="aspect-ratio:1;background:var(--obs4);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--txD);font-size:10px;font-weight:700;cursor:pointer">+7 more</div>
+      </div>
+      <div style="font-size:9px;color:var(--txD);text-align:center">Tap any sample to view full screen</div>
+    </div>
+    <div class="card" style="margin-bottom:8px"><div class="stitle">Specialties</div>${t.tags.map(tg=>`<span class="tag" style="border-color:var(--v);color:var(--vL)">${tg}</span>`).join('')}</div>
+    <div class="card" style="margin-bottom:8px">
+      <div class="stitle">Packages</div>
+      ${t.pkgs.map((p,i)=>`<div style="background:${i===0?'rgba(123,92,240,0.1)':'var(--obs2)'};border:1px solid ${i===0?'var(--v)':'var(--bd)'};border-radius:9px;padding:10px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;font-weight:700;color:${i===0?'var(--vL)':'var(--tx)'}">${p.n}</span><span style="font-size:12px;font-weight:800;color:var(--g)">${p.p.toLocaleString()} SAR</span></div><div style="font-size:9px;color:var(--txD)">${p.d}</div></div>`).join('')}
+    </div>
+    <div class="card" style="margin-bottom:8px"><div class="stitle">Add-ons</div>${t.ao.map(a=>`<div style="font-size:9px;color:var(--txM);padding:5px 0;border-bottom:1px solid var(--obs4)">+ ${a}</div>`).join('')}</div>
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px"><div class="stitle" style="margin:0">Reviews (${t.rev})</div><div style="font-size:14px;font-weight:800;color:var(--g)">★ ${t.rating}</div></div>
+      <div style="margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid var(--obs3)">
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px"><div style="width:28px;height:28px;border-radius:14px;background:var(--obs3);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--txM)">NA</div><div><div style="font-size:10px;font-weight:700;color:var(--tx)">Noura Al-Fahad</div><div style="font-size:8px;color:var(--g)">★★★★★</div></div><div style="margin-left:auto;font-size:8px;color:var(--txD)">12 Jul 2025</div></div>
+        <div style="font-size:9px;color:var(--txM);line-height:1.6">Incredible work — the Reels got our highest engagement ever. Will definitely rebook.</div>
+        <div style="font-size:8px;color:var(--txD);margin-top:4px">Booking: Reels & TikTok — Growth Pack</div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px"><div style="width:28px;height:28px;border-radius:14px;background:var(--obs4);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--txM)">SK</div><div><div style="font-size:10px;font-weight:700;color:var(--tx)">Salma Khalid</div><div style="font-size:8px;color:var(--g)">★★★★★</div></div><div style="margin-left:auto;font-size:8px;color:var(--txD)">3 Jul 2025</div></div>
+        <div style="font-size:9px;color:var(--txM);line-height:1.6">Super professional. Above and beyond quality for the price.</div>
+        <div style="font-size:8px;color:var(--txD);margin-top:4px">Booking: Reels & TikTok — Starter Pack</div>
+      </div>
+      <div style="text-align:center;margin-top:9px;font-size:9px;color:var(--vL);cursor:pointer;border-top:1px solid var(--obs3);padding-top:8px">View all ${t.rev} reviews →</div>
+    </div>
+    <div onclick="go(13)" class="btn" style="margin-bottom:7px">Book ${t.nm.split(' ')[0]} →</div>
+    <div style="font-size:9px;color:var(--txD);text-align:center;margin-bottom:22px">All communication on Shootly · Escrow protected · PDPL compliant</div>`;
+  selPkg=0;
+}
+
+const SUBS={vi:['Reels & TikTok','Brand Film','Product Video','Event Coverage','Cinematic / 4K','Interview Format','Motion & Drone','Behind the Scenes'],ph:['Product Photography','Fashion Editorial','Food & Beverage','Portrait & Headshots','Real Estate','Event Photography','Lifestyle Photography','Aerial / Drone'],de:['Social Media Templates','Logo & Brand Identity','Marketing Materials','Packaging Design','Pitch Decks','Infographics','UI / App Screens','Menu & Print Design'],ed:['Photo Retouching','Video Editing','Colour Grading','Captions & Subtitles','Thumbnail Design','Audio Mixing','Batch Editing','Photo Colour Grading']};
+
+function bk1(){
+  const t=T[0];
+  document.getElementById('bk1').innerHTML=`<span class="back" onclick="go(12)">← Back</span>
+  <div style="font-size:17px;font-weight:800;color:var(--tx);margin-bottom:3px">Book ${t.nm.split(' ')[0]}</div>
+  <div style="font-size:11px;color:var(--txM);margin-bottom:9px">Step 1 of 5 — Select subcategory</div>
+  <div style="display:flex;gap:4px;margin-bottom:14px"><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div></div>
+  <div style="font-size:11px;color:var(--txM);margin-bottom:11px">What type of content do you need from ${t.nm.split(' ')[0]}?</div>
+  ${(SUBS[t.type]||[]).map((s,i)=>`<div onclick="sls(this)" style="background:${i===0?'rgba(123,92,240,0.1)':'var(--obs2)'};border:1px solid ${i===0?'var(--v)':'var(--bd)'};border-radius:9px;padding:10px 12px;margin-bottom:7px;cursor:pointer;display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:${i===0?'var(--vL)':'var(--txM)'};font-weight:600">${s}</span><span style="color:${i===0?'var(--v)':'var(--txD)'};font-size:11px">${i===0?'✓':'○'}</span></div>`).join('')}
+  <div onclick="go(14)" class="btn" style="margin-top:9px">Next →</div>`;
+}
+
+function sls(el){el.parentElement.querySelectorAll('[onclick="sls(this)"]').forEach(d=>{d.style.borderColor='var(--bd)';d.style.background='var(--obs2)';d.querySelectorAll('span')[0].style.color='var(--txM)';d.querySelectorAll('span')[1].textContent='○';d.querySelectorAll('span')[1].style.color='var(--txD)';});el.style.borderColor='var(--v)';el.style.background='rgba(123,92,240,0.1)';el.querySelectorAll('span')[0].style.color='var(--vL)';el.querySelectorAll('span')[1].textContent='✓';el.querySelectorAll('span')[1].style.color='var(--v)';}
+
+function bk2(){
+  document.getElementById('bk2').innerHTML=`<span class="back" onclick="go(13)">← Back</span>
+  <div style="font-size:17px;font-weight:800;color:var(--tx);margin-bottom:3px">Brief & References</div>
+  <div style="font-size:11px;color:var(--txM);margin-bottom:9px">Step 2 of 5 — Tell Faisal about your vision</div>
+  <div style="display:flex;gap:4px;margin-bottom:14px"><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div></div>
+  <div style="margin-bottom:14px"><div style="font-size:10px;color:var(--txD);margin-bottom:5px">Describe your vision <span style="color:var(--rd)">*</span></div><textarea class="inp" style="height:70px;resize:none;font-size:11px" placeholder="e.g. Clean, warm-toned product Reels for our organic skincare brand. Minimal props, natural light aesthetic…"></textarea></div>
+  <div style="font-size:10px;font-weight:700;color:var(--tx);margin-bottom:5px">Show ${'Faisal'} what you mean <span style="color:var(--rd)">*</span></div>
+  <div style="font-size:8.5px;color:var(--txD);margin-bottom:8px">Provide at least one — a link, or uploaded images</div>
+  <div style="margin-bottom:9px"><div class="inp" style="color:var(--txD);font-size:11px">https://pin.it/example or paste any link</div></div>
+  <div style="margin-bottom:14px">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:5px">
+      <div style="aspect-ratio:1;background:var(--obs2);border:1px dashed var(--bd);border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <span style="color:var(--txD)"><svg viewBox="0 0 24 24" style="width:14px;height:14px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a4 4 0 0 1-5.7-5.7l9-9a3 3 0 0 1 4.2 4.2L11.5 19"/></svg></span>
+      </div>
+      <div style="aspect-ratio:1;background:var(--obs2);border:1px dashed var(--bd);border-radius:7px"></div>
+      <div style="aspect-ratio:1;background:var(--obs2);border:1px dashed var(--bd);border-radius:7px"></div>
+      <div style="aspect-ratio:1;background:var(--obs2);border:1px dashed var(--bd);border-radius:7px"></div>
+      <div style="aspect-ratio:1;background:var(--obs2);border:1px dashed var(--bd);border-radius:7px"></div>
+    </div>
+    <div style="font-size:8px;color:var(--txD);margin-top:5px">JPG / PNG, max 10MB each, up to 5 — moodboards, colour palettes, similar work you like</div>
+  </div>
+  <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:5px">Your brand's Instagram or TikTok handle <span style="color:var(--txD);font-size:9px">(optional)</span></div><div class="inp" style="color:var(--txD);font-size:11px">@yourbrand</div></div>
+  <div style="margin-bottom:16px"><div style="font-size:10px;color:var(--txD);margin-bottom:5px">Target audience <span style="color:var(--rd)">*</span></div><div class="inp" style="color:var(--txD);font-size:11px">e.g. Saudi women 25–40, interested in skincare</div></div>
+  <div style="font-size:9px;color:var(--txD);margin-bottom:12px"><span style="color:var(--rd)">*</span> Required — link or images, at least one is needed</div>
+  <div class="row"><div onclick="go(13)" class="btn-o" style="flex:1">← Back</div><div onclick="go(15)" class="btn" style="flex:2">Next →</div></div>`;
+}
+
+function bk3(){
+  document.getElementById('bk3').innerHTML=`<span class="back" onclick="go(14)">← Back</span>
+  <div style="font-size:17px;font-weight:800;color:var(--tx);margin-bottom:3px">Logistics</div>
+  <div style="font-size:11px;color:var(--txM);margin-bottom:9px">Step 3 of 5 — Shoot details and location</div>
+  <div style="display:flex;gap:4px;margin-bottom:14px"><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--obs4)"></div><div class="pdot" style="background:var(--obs4)"></div></div>
+  <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:5px">Preferred shoot date <span style="color:var(--rd)">*</span></div><div class="inp" style="color:var(--txD);font-size:11px">Select date ▾</div></div>
+  <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:5px">Duration required <span style="color:var(--rd)">*</span></div><div class="inp" style="color:var(--txD);font-size:11px">Half day (4 hours) ▾</div></div>
+  <div style="margin-bottom:9px"><div style="font-size:10px;color:var(--txD);margin-bottom:6px">Who provides the shoot location? <span style="color:var(--rd)">*</span></div>
+  <div class="row"><div style="flex:1;background:rgba(123,92,240,0.1);border:1px solid var(--v);border-radius:9px;padding:9px;text-align:center;cursor:pointer"><div style="font-size:10px;color:var(--vL);font-weight:700">I will ✓</div><div style="font-size:8px;color:var(--txD)">Client provides</div></div><div style="flex:1;background:var(--obs2);border:1px solid var(--bd);border-radius:9px;padding:9px;text-align:center;cursor:pointer"><div style="font-size:10px;color:var(--txM);font-weight:700">Creative</div><div style="font-size:8px;color:var(--txD)">Creative arranges</div></div><div style="flex:1;background:var(--obs2);border:1px solid var(--bd);border-radius:9px;padding:9px;text-align:center;cursor:pointer"><div style="font-size:10px;color:var(--txM);font-weight:700">Discuss</div><div style="font-size:8px;color:var(--txD)">Agree via chat</div></div></div></div>
+  <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:5px">Location photo or Google Maps link <span style="color:var(--rd)">*</span></div><div style="background:var(--obs2);border:1px dashed var(--bd);border-radius:9px;padding:12px;text-align:center;cursor:pointer"><div style="font-size:18px;margin-bottom:4px"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a4 4 0 0 1-5.7-5.7l9-9a3 3 0 0 1 4.2 4.2L11.5 19"/></svg></span></div><div style="font-size:10px;color:var(--txD)">Upload a photo of the location or paste a link</div></div></div>
+  <div style="margin-bottom:16px"><div style="font-size:10px;color:var(--txD);margin-bottom:6px">Will you provide props or products for the shoot? <span style="color:var(--rd)">*</span></div><div class="row"><div style="flex:1;background:rgba(123,92,240,0.1);border:1px solid var(--v);border-radius:9px;padding:9px;text-align:center;cursor:pointer"><div style="font-size:10px;color:var(--vL);font-weight:700">Yes ✓</div></div><div style="flex:1;background:var(--obs2);border:1px solid var(--bd);border-radius:9px;padding:9px;text-align:center;cursor:pointer"><div style="font-size:10px;color:var(--txM);font-weight:700">No</div></div></div></div>
+  <div style="font-size:9px;color:var(--txD);margin-bottom:12px"><span style="color:var(--rd)">*</span> Required fields</div>
+  <div class="row"><div onclick="go(14)" class="btn-o" style="flex:1">← Back</div><div onclick="go(16)" class="btn" style="flex:2">Next →</div></div>`;
+}
+
+function bk4(){
+  const t=T[0];
+  document.getElementById('bk4').innerHTML=`<span class="back" onclick="go(15)">← Back</span>
+  <div style="font-size:17px;font-weight:800;color:var(--tx);margin-bottom:3px">Package & Add-ons</div>
+  <div style="font-size:11px;color:var(--txM);margin-bottom:9px">Step 4 of 5 — Choose your package</div>
+  <div style="display:flex;gap:4px;margin-bottom:14px"><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--obs4)"></div></div>
+  ${t.pkgs.map((p,i)=>`<div onclick="sp(${i})" id="pk${i}" style="background:${i===0?'rgba(123,92,240,0.1)':'var(--obs2)'};border:1px solid ${i===0?'var(--v)':'var(--bd)'};border-radius:9px;padding:11px;margin-bottom:7px;cursor:pointer"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;font-weight:700;color:${i===0?'var(--vL)':'var(--tx)'}">${p.n}${i===0?' ✓':''}</span><span style="font-size:12px;font-weight:800;color:var(--g)">${p.p.toLocaleString()} SAR</span></div><div style="font-size:9px;color:var(--txD)">${p.d}</div></div>`).join('')}
+  <div onclick="go(23)" style="background:var(--obs2);border:1px dashed var(--bd);border-radius:9px;padding:11px;margin-bottom:11px;cursor:pointer;display:flex;align-items:center;gap:9px">
+    <div style="width:28px;height:28px;border-radius:14px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <span style="color:var(--g)"><svg viewBox="0 0 24 24" style="width:13px;height:13px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 4l1.5 14.5L11 17"/></svg></span>
+    </div>
+    <div style="flex:1">
+      <div style="font-size:10px;font-weight:700;color:var(--g)">None of these fit?</div>
+      <div style="font-size:8.5px;color:var(--txD)">Request a custom quote based on your specific brief</div>
+    </div>
+    <span style="color:var(--g);font-size:13px">›</span>
+  </div>
+  <div style="font-size:11px;font-weight:700;color:var(--tx);margin:11px 0 7px">Add-ons <span style="font-size:10px;color:var(--txD);font-weight:400">(optional — added before payment is confirmed)</span></div>
+  ${t.ao.map(a=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--obs4)"><span style="font-size:10px;color:var(--txM)">+ ${a}</span><div style="background:var(--obs3);border:1px solid var(--bd);border-radius:6px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:var(--txD)">+</div></div>`).join('')}
+  <div class="row" style="margin-top:14px"><div onclick="go(15)" class="btn-o" style="flex:1">← Back</div><div onclick="go(17)" class="btn" style="flex:2">Next →</div></div>`;
+}
+
+function sp(i){selPkg=i;document.querySelectorAll('[id^=pk]').forEach((el,j)=>{el.style.borderColor=j===i?'var(--v)':'var(--bd)';el.style.background=j===i?'rgba(123,92,240,0.1)':'var(--obs2)';const s=el.querySelector('span:first-child');if(s){s.style.color=j===i?'var(--vL)':'var(--tx)';s.textContent=s.textContent.replace(' ✓','')+(j===i?' ✓':'');}});}
+
+function bk5(){
+  const t=T[0];const pkg=t.pkgs[selPkg||0];const fee=Math.round(pkg.p*.15);const tot=pkg.p+fee;
+  document.getElementById('bk5').innerHTML=`<span class="back" onclick="go(16)">← Back</span>
+  <div style="font-size:17px;font-weight:800;color:var(--tx);margin-bottom:3px">Review & Pay</div>
+  <div style="font-size:11px;color:var(--txM);margin-bottom:9px">Step 5 of 5 — Confirm and secure your booking</div>
+  <div style="display:flex;gap:4px;margin-bottom:14px"><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div><div class="pdot" style="background:var(--v)"></div></div>
+  <div class="card" style="margin-bottom:9px">
+    <div style="font-size:9px;font-weight:700;color:var(--txD);letter-spacing:0.7px;margin-bottom:9px">BOOKING SUMMARY</div>
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid var(--obs3)">${avSVG(t,32,'var(--bd)',1)}<div><div style="font-size:11px;font-weight:700;color:var(--tx)">${t.nm}</div><div style="font-size:9px;color:var(--txM)">${t.role} · ${t.city}</div></div></div>
+    ${[['Subcategory','Reels & TikTok'],['Package',pkg.n],['Includes',pkg.d],['Shoot date','15 Jul 2025'],['Duration','Half day (4 hours)'],['Location','Client provides']].map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--obs4)"><span style="font-size:9px;color:var(--txD)">${k}</span><span style="font-size:9px;color:var(--tx);font-weight:600">${v}</span></div>`).join('')}
+    <div style="margin-top:9px;background:var(--obs3);border-radius:8px;padding:9px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:10px;color:var(--txD)">Package price</span><span style="font-size:10px;color:var(--tx)">${pkg.p.toLocaleString()} SAR</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:10px;color:var(--txD)">Shootly platform fee (15%)</span><span style="font-size:10px;color:var(--tx)">${fee.toLocaleString()} SAR</span></div>
+      <div style="height:1px;background:var(--obs4);margin-bottom:6px"></div>
+      <div style="display:flex;justify-content:space-between"><span style="font-size:11px;font-weight:700;color:var(--tx)">Total held in escrow</span><span style="font-size:14px;font-weight:800;color:var(--g)">${tot.toLocaleString()} SAR</span></div>
+    </div>
+  </div>
+  <div style="background:var(--vD);border:1px solid rgba(123,92,240,0.25);border-radius:9px;padding:9px 11px;font-size:10px;color:var(--vL);margin-bottom:11px;line-height:1.6"><span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span> Funds are held in escrow. ${t.nm.split(' ')[0]} is paid only after you approve the delivered content.</div>
+  <div style="font-size:11px;font-weight:700;color:var(--tx);margin-bottom:8px">Pay with</div>
+  <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:11px">
+    <div style="background:rgba(123,92,240,0.1);border:1px solid var(--v);border-radius:9px;padding:10px 12px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">
+      <span style="font-size:11px;font-weight:700;color:var(--vL)">Mada</span>
+      <span style="color:var(--vL);font-weight:700">✓</span>
+    </div>
+    <div style="background:var(--obs2);border:1px solid var(--bd);border-radius:9px;padding:10px 12px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+      <span style="font-size:11px;color:var(--txM)">Apple Pay</span>
+    </div>
+    <div style="background:var(--obs2);border:1px solid var(--bd);border-radius:9px;padding:10px 12px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+      <span style="font-size:11px;color:var(--txM)">STC Pay</span>
+    </div>
+  </div>
+  <div class="row"><div onclick="go(16)" class="btn-o" style="flex:1">← Back</div><div onclick="go(18)" class="btn" style="flex:2">Confirm & Pay <span style="color:#C9A84C"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span></div></div>`;
+}
+
+function buildCustomQuote(){
+  const t=T[0];
+  const deliverableLabel={vi:'videos',ph:'images',de:'design assets',ed:'edited files'}[t.type]||'deliverables';
+  document.getElementById('customQuote').innerHTML=`<span class="back" onclick="go(16)">← Back to Packages</span>
+  <div style="font-size:17px;font-weight:800;color:var(--tx);margin-bottom:3px">Request a Custom Quote</div>
+  <div style="font-size:11px;color:var(--txM);margin-bottom:14px">Tell ${t.nm.split(' ')[0]} what you need — they'll send back a tailored price before you pay anything</div>
+
+  <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.22);border-radius:9px;padding:9px 11px;margin-bottom:16px;font-size:9.5px;color:var(--g);line-height:1.6">
+    <span style="color:var(--g)"><svg viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-0.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+    This stays inside Shootly — your custom quote, chat, and payment are all escrow-protected, exactly like a standard booking. Nothing is agreed off-platform.
+  </div>
+
+  <div style="margin-bottom:9px"><div style="font-size:10px;color:var(--txD);margin-bottom:5px">What do you need that the standard packages don't cover? <span style="color:var(--rd)">*</span></div><textarea class="inp" style="height:65px;resize:none;font-size:11px" placeholder="e.g. I need 8 Reels across 2 separate locations in one day, plus a behind-the-scenes recap video…"></textarea></div>
+
+  <div style="background:var(--obs2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px;display:flex;align-items:center;gap:9px;margin-bottom:14px;cursor:pointer">
+    <div style="width:30px;height:30px;border-radius:15px;background:var(--vD);border:1px solid rgba(123,92,240,0.4);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <span style="color:var(--vL)"><svg viewBox="0 0 24 24" style="width:14px;height:14px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3M8 22h8"/></svg></span>
+    </div>
+    <div style="flex:1">
+      <div style="font-size:10px;font-weight:700;color:var(--vL)">Prefer to explain by voice?</div>
+      <div style="font-size:8.5px;color:var(--txD)">Record a short voice note instead — up to 60 seconds</div>
+    </div>
+    <span style="color:var(--vL);font-size:10px;font-weight:700">Record</span>
+  </div>
+
+  <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:5px">Number of ${deliverableLabel} needed <span style="font-size:9px;color:var(--txD)">(optional)</span></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:32px;height:32px;border-radius:8px;background:var(--obs2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--txM)">−</div>
+      <div class="inp" style="text-align:center;color:var(--txD);font-size:13px;font-weight:700;flex:1">Not sure yet</div>
+      <div style="width:32px;height:32px;border-radius:8px;background:var(--obs2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--txM)">+</div>
+    </div>
+    <div style="font-size:8px;color:var(--txD);margin-top:4px">Skip this if you're not sure — ${t.nm.split(' ')[0]} can suggest a quantity based on your brief</div>
+  </div>
+
+  <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:5px">Your budget range (SAR) <span style="color:var(--rd)">*</span></div>
+    <div class="row">
+      <div class="inp" style="color:var(--txD);font-size:11px">Min e.g. 4,000</div>
+      <div class="inp" style="color:var(--txD);font-size:11px">Max e.g. 7,000</div>
+    </div>
+    <div style="font-size:8px;color:var(--txD);margin-top:4px">This helps ${t.nm.split(' ')[0]} tailor a quote you'll actually accept — it's not a binding offer</div>
+  </div>
+
+  <div style="margin-bottom:11px"><div style="font-size:10px;color:var(--txD);margin-bottom:5px">Preferred timeline <span style="color:var(--rd)">*</span></div><div class="inp" style="color:var(--txD);font-size:11px">e.g. Within the next 2 weeks</div></div>
+
+  <div style="margin-bottom:16px">
+    <div style="font-size:10px;color:var(--txD);margin-bottom:5px">Reference files <span style="font-size:9px;color:var(--txD)">(optional, up to 5)</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:5px">
+      <div style="aspect-ratio:1;background:var(--obs2);border:1px dashed var(--bd);border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <span style="color:var(--txD)"><svg viewBox="0 0 24 24" style="width:14px;height:14px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a4 4 0 0 1-5.7-5.7l9-9a3 3 0 0 1 4.2 4.2L11.5 19"/></svg></span>
+      </div>
+      <div style="aspect-ratio:1;background:var(--obs2);border:1px dashed var(--bd);border-radius:7px"></div>
+      <div style="aspect-ratio:1;background:var(--obs2);border:1px dashed var(--bd);border-radius:7px"></div>
+      <div style="aspect-ratio:1;background:var(--obs2);border:1px dashed var(--bd);border-radius:7px"></div>
+      <div style="aspect-ratio:1;background:var(--obs2);border:1px dashed var(--bd);border-radius:7px"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;background:var(--obs2)">
+    <div style="font-size:9px;font-weight:700;color:var(--txD);letter-spacing:0.5px;margin-bottom:7px">WHAT HAPPENS NEXT</div>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <div style="width:18px;height:18px;border-radius:9px;background:var(--vD);color:var(--vL);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
+      <div style="font-size:9px;color:var(--txM);line-height:1.5">${t.nm.split(' ')[0]} reviews your request and sends back a custom price within 24 hours</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <div style="width:18px;height:18px;border-radius:9px;background:var(--vD);color:var(--vL);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
+      <div style="font-size:9px;color:var(--txM);line-height:1.5">You review the quote and can accept, decline, or ask for adjustments via chat</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div style="width:18px;height:18px;border-radius:9px;background:var(--vD);color:var(--vL);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
+      <div style="font-size:9px;color:var(--txM);line-height:1.5">Once accepted, payment proceeds through the same escrow-protected flow as any booking</div>
+    </div>
+  </div>
+
+  <div style="font-size:9px;color:var(--txD);margin-bottom:12px"><span style="color:var(--rd)">*</span> Required fields</div>
+  <div class="row"><div onclick="go(16)" class="btn-o" style="flex:1">← Back</div><div onclick="go(20)" class="btn" style="flex:2">Send Request →</div></div>`;
+}
+
+window.onload=()=>{
+  buildHome();buildProfile(T[0]);bk1();bk2();bk3();bk4();bk5();buildCustomQuote();
+  setTimeout(()=>{
+    ['ls','ll'].forEach(id=>{const e=document.getElementById(id);if(e){e.style.opacity='1';e.style.transform='translateY(0)';}});
+    ['lt','ld','lsk'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.opacity='1';});
+  },400);
+  setTimeout(()=>go(1),4000);
+};
+</script>
+</body>
+</html>
